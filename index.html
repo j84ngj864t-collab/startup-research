@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="description" content="自用創業研究方向檢視頁。條件式研究，估計值已標示，不保證報酬。">
+  <title>創業研究方向（自用檢視）</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffdf8;
+      --ink: #1b1814;
+      --muted: #5e574d;
+      --line: #e6dccb;
+      --accent: #8f3f27;
+      --teal: #1d5a4c;
+      --gold: #8a6a1a;
+      --soft: #efe6d6;
+      --shadow: 0 1px 2px rgba(27,24,20,.06);
+      --radius: 14px;
+      --max: 52rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Iwanami Mincho", "Source Han Serif TC", "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang TC", "Noto Sans TC", "Hiragino Sans", sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--teal); }
+    a:hover { color: var(--accent); }
+    header.top {
+      background: var(--ink);
+      color: #f7f1e6;
+      padding: 0.85rem 1.1rem 0.95rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header.top .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    header.top h1 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin: 0;
+      letter-spacing: .02em;
+    }
+    header.top .meta { font-size: .78rem; color: #d9d0c2; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem .7rem;
+      margin-top: .55rem;
+    }
+    nav a {
+      color: #f0e6d6;
+      text-decoration: none;
+      font-size: .78rem;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover { border-bottom-color: #f0e6d6; color: #fff; }
+    main { max-width: var(--max); margin: 0 auto; padding: 1.25rem 1.1rem 4rem; }
+    .banner {
+      background: #fff6e8;
+      border: 1px solid #e8d3a8;
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      font-size: .92rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .banner strong { color: var(--accent); }
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.2rem 0 .7rem;
+      letter-spacing: .01em;
+      padding-top: .2rem;
+    }
+    h3 { font-size: 1.08rem; margin: 1.4rem 0 .45rem; }
+    h4 { font-size: 1rem; margin: 1.1rem 0 .35rem; }
+    p, li { font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif; }
+    h1, h2, h3, h4 { font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans", sans-serif; }
+    p { margin: .55rem 0; }
+    .lede { font-size: 1.05rem; color: #2a2621; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9.6rem, 1fr));
+      gap: .7rem;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: .85rem .95rem;
+      box-shadow: var(--shadow);
+    }
+    .card .k { font-size: .75rem; color: var(--muted); }
+    .card .v { font-size: .98rem; font-weight: 600; margin-top: .15rem; }
+    .rank-cards { display: grid; gap: .9rem; }
+    .rank-card { padding: 1rem 1.05rem 1.05rem; }
+    .rank-card .who { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+    .rank-card .place { font-size: .8rem; color: var(--accent); font-weight: 650; letter-spacing: .06em; }
+    .rank-card h3 { margin: .15rem 0 .4rem; font-size: 1.15rem; }
+    .score { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--teal); white-space: nowrap; }
+    .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .55rem; }
+    .chip {
+      font-size: .75rem;
+      background: var(--soft);
+      border-radius: 999px;
+      padding: .12rem .55rem;
+      color: #3c362e;
+    }
+    .tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 650;
+      letter-spacing: .06em;
+      border-radius: 4px;
+      padding: .05rem .35rem;
+      vertical-align: .08em;
+      margin-right: .15rem;
+    }
+    .tag-fact { background: #dceee8; color: #145246; }
+    .tag-est { background: #f4e4c2; color: #6a4c00; }
+    .tag-rumor { background: #ece7e0; color: #564c45; }
+    .tag-gap { background: #f5dcd6; color: #7a2e1d; }
+    .scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .82rem;
+      font-family: "PingFang TC", "Noto Sans TC", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td { padding: .45rem .5rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th {
+      background: #f7f0e4;
+      font-weight: 650;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    th[aria-sort="ascending"]::after { content: " ↑"; }
+    th[aria-sort="descending"]::after { content: " ↓"; }
+    td.num, th.num { text-align: right; }
+    td.total { font-weight: 700; color: var(--teal); }
+    tr.muted-row { color: #7a7368; }
+    tbody tr:hover { background: #faf5eb; }
+    .note { font-size: .9rem; color: var(--muted); }
+    ul.plain { padding-left: 1.15rem; }
+    ul.plain li { margin: .3rem 0; }
+    .steps { counter-reset: step; padding: 0; list-style: none; }
+    .steps li {
+      margin: .55rem 0;
+      padding-left: 2.1rem;
+      position: relative;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0; top: .1rem;
+      width: 1.45rem; height: 1.45rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #f7f1e6;
+      font-size: .75rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .placeholder {
+      border: 1px dashed #c4a36a;
+      background: #fff8ea;
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    .placeholder .status {
+      display: inline-block;
+      background: #8a6a1a;
+      color: #fff8ea;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      padding: .2rem .7rem;
+      border-radius: 999px;
+      margin-bottom: .5rem;
+    }
+    .chart-panel { padding: .9rem; }
+    .chart-toolbar {
+      display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+      margin-bottom: .7rem;
+      font-family: "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: .9rem;
+    }
+    .chart-toolbar select {
+      font: inherit;
+      padding: .3rem .45rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      max-width: 100%;
+    }
+    .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .8rem; }
+    .legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .25rem; }
+    .leg-opt { background: #1d5a4c; }
+    .leg-base { background: #8f3f27; }
+    .leg-pess { background: #6b6370; }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .src-list { list-style: none; padding: 0; margin: 0; font-family: "PingFang TC","Noto Sans TC",sans-serif; font-size: .88rem; }
+    .src-list li {
+      display: grid;
+      grid-template-columns: 2.1rem 1fr auto;
+      gap: .4rem .6rem;
+      padding: .45rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .src-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .src-l { white-space: nowrap; }
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.1rem 2.5rem;
+      color: var(--muted);
+      font-size: .82rem;
+      font-family: "PingFang TC","Noto Sans TC",sans-serif;
+    }
+    .est { font-size: .7rem; color: var(--gold); font-weight: 650; }
+    td.pos { color: var(--teal); }
+    td.neg { color: var(--accent); }
+    @media (max-width: 640px) {
+      .src-list li { grid-template-columns: 2rem 1fr; }
+      .src-l { grid-column: 2; }
+      header.top h1 { font-size: .98rem; }
+    }
+    @media print {
+      header.top { position: static; color: #000; background: #fff; }
+      nav { display: none; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>創業研究方向</h1>
+      <div class="meta">自用檢視 · 2026-12-06 台北</div>
+    </div>
+    <nav aria-label="章節">
+      <a href="#summary">結論</a>
+      <a href="#criteria">條件與標準</a>
+      <a href="#ranking">評分總表</a>
+      <a href="#top3">前三名</a>
+      <a href="#cashflow">現金流</a>
+      <a href="#sea">星馬進入</a>
+      <a href="#shared">共食策略</a>
+      <a href="#shopee">Shopee 售價帶</a>
+      <a href="#risks">風險與缺口</a>
+      <a href="#sources">來源</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="lede">這是依你提出的條件，對創業方向做的第二輪重排與深入分析，方便在手機上檢視。內容來自 2026-12-06 的研究稿，不是投資或創業承諾。</p>
+    <div class="banner">
+      <strong>請先讀這段。</strong>
+      本頁是條件式研究，只供本人檢視。數字凡未經公開財報或官方原文核實的，一律標為<span class="tag tag-est">估計</span>。現金流是模型試算，取決於獲客成本與回購等假設，<strong>不保證報酬，也不保證能在半年內打平</strong>。<span class="tag tag-fact">事實</span>有公開來源；<span class="tag tag-rumor">傳聞</span>為媒體或二手整理，未經原始資料證實；<span class="tag tag-gap">未驗證</span>表示尚未查證。未對任何業者聯繫、註冊或付款。
+    </div>
+
+    <section id="summary">
+      <h2>結論摘要</h2>
+      <div class="rank-cards">
+        <article class="card rank-card">
+          <div class="who"><span class="place">第 1 名</span><span class="score">30／35</span></div>
+          <h3>寵物機能保健品（非肉配方）</h3>
+          <div class="chips"><span class="chip">回購證據最強</span><span class="chip">可全程電商</span><span class="chip">須走新加坡當地倉</span></div>
+          <p>先做貓泌尿、腸胃或老犬關節等非肉配方。代工最低量約 1,000–3,000 盒，適合兼職，也最能用到科技背景（訂閱、留存、內容測試）。Shopee 新加坡自 2026-03-30 起禁止跨境寄送所有寵物食品 <span class="tag tag-fact">事實</span>，必須找新加坡進口商、把貨放當地倉。</p>
+          <p><span class="tag tag-est">估計</span>基準情境第 3 個月起「營運現金流」轉正，最大資金缺口約 74 萬元；悲觀情境半年內仍虧損，缺口約 82 萬元。</p>
+        </article>
+        <article class="card rank-card">
+          <div class="who"><span class="place">第 2 名</span><span class="score">30／35</span></div>
+          <h3>台灣茶冷泡茶包品牌</h3>
+          <div class="chips"><span class="chip">啟動資金最低</span><span class="chip">星國零關稅</span><span class="chip">回購弱於寵物</span></div>
+          <p>三支台灣特色茶的冷泡茶包，主打辦公室無糖冷泡。自有品牌代工約 2,000 包起。新加坡加工食品進口登記免費，ASTEP 零關稅。缺點是回購比寵物弱，茶葉出口趨勢下滑，要靠品牌與產品形式取勝。</p>
+          <p><span class="tag tag-est">估計</span>啟動投入約 33 萬元。基準情境第 5 個月營運轉正，最大缺口約 44 萬元；悲觀約 56 萬元。</p>
+        </article>
+        <article class="card rank-card">
+          <div class="who"><span class="place">第 3 名</span><span class="score">28／35</span></div>
+          <h3>台式乾拌麵（素食醬包）</h3>
+          <div class="chips"><span class="chip">已有熱銷先例</span><span class="chip">單位經濟最薄</span><span class="chip">基準半年未打平</span></div>
+          <p>素食醬包可避開肉品進口限制。新加坡已有台灣乾拌麵銷售先例、零關稅，但客單低、運費重。DTC 只靠廣告很難回本，較適合搭配通路或團購。</p>
+          <p><span class="tag tag-est">估計</span>基準情境 6 個月內營運未轉正，最大缺口約 66 萬元；悲觀約 81 萬元。</p>
+        </article>
+      </div>
+      <p class="note">東南亞首站建議新加坡，第二站馬來西亞。三者最大資金缺口都在 100–300 萬元預算內，但半年內都還回收不了全部啟動投入（樂觀情境接近回本）。「半年營運打平」只有寵物在基準情境做得到、茶勉強做得到；關鍵是新客成本壓在 650 元以內、第二單回購率約 45%。以上皆為估計。</p>
+    </section>
+
+    <section id="criteria">
+      <h2>你的條件與篩選標準</h2>
+      <div class="grid">
+        <div class="card"><div class="k">預算</div><div class="v">100–300 萬元</div></div>
+        <div class="card"><div class="k">打平時間</div><div class="v">希望半年內營運打平、或至少現金流不失血</div></div>
+        <div class="card"><div class="k">類型</div><div class="v">實體商品</div></div>
+        <div class="card"><div class="k">模式</div><div class="v">B2C，做品牌</div></div>
+        <div class="card"><div class="k">法規</div><div class="v">願意處理食品、食安與寵物食品</div></div>
+        <div class="card"><div class="k">第一個海外市場</div><div class="v">東南亞</div></div>
+        <div class="card"><div class="k">投入方式</div><div class="v">先兼職再轉全職</div></div>
+        <div class="card"><div class="k">背景</div><div class="v">科技</div></div>
+      </div>
+      <h3>怎麼評分</h3>
+      <p>保留第一輪三項核心標準（各 1–5 分，共 15 分），再加上四項本輪條件（各 1–5 分，共 20 分），<strong>滿分 35</strong>。同分時先比原三項，再比台灣優勢。B2B 與服務型方向不符本輪條件，保留分數但標註「不符條件」。</p>
+      <ul class="plain">
+        <li><strong>AI 影響</strong>（5 = 幾乎不受影響）：產品是否可被軟體取代，或因 AI 讓競爭者大量湧入、壓低毛利。</li>
+        <li><strong>回購</strong>（5 = 高頻消耗，且有訂閱或高黏著證據）。</li>
+        <li><strong>海外</strong>（5 = 法規門檻低、輕量常溫、有跨境成功案例）。</li>
+        <li><strong>預算適配</strong>：能否在 100–300 萬元內完成首批與半年營運。</li>
+        <li><strong>兼職可經營</strong>：每週 10–20 小時是否夠（代工＋3PL＋電商）。</li>
+        <li><strong>星馬首站適配</strong>：新加坡與馬來西亞的法規、平台、關稅與物流。</li>
+        <li><strong>數位槓桿</strong>：科技背景能否帶來訂閱、數據、內容測試或自動化優勢。</li>
+      </ul>
+      <p class="note">匯率僅供示意：1 新加坡幣約 24 元台幣、1 美元約 32 元台幣。第一輪以核心三項（滿分 15）篩了 20 個方向；第二輪依你的條件重排，共 22 個方向（含 2 個新增）。</p>
+    </section>
+
+    <section id="ranking">
+      <h2>第二輪評分總表</h2>
+      <p>共 22 個方向，滿分 35。點欄位名稱可排序。灰色列為不符本輪條件（B2B 或服務）但仍保留分數。</p>
+      <div class="scroll">
+        <table id="rank-table">
+          <thead>
+            <tr>
+              <th data-key="0" data-type="num">新排名</th>
+              <th data-key="1">方向</th>
+              <th class="num" data-key="2" data-type="num">AI</th>
+              <th class="num" data-key="3" data-type="num">回購</th>
+              <th class="num" data-key="4" data-type="num">海外</th>
+              <th class="num" data-key="5" data-type="num">原三項</th>
+              <th class="num" data-key="6" data-type="num">預算</th>
+              <th class="num" data-key="7" data-type="num">兼職</th>
+              <th class="num" data-key="8" data-type="num">星馬</th>
+              <th class="num" data-key="9" data-type="num">數位</th>
+              <th class="num" data-key="10" data-type="num">總分</th>
+              <th data-key="11">第一輪</th>
+              <th data-key="12">備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-sort="1">1</td><td>寵物機能保健品（非肉配方）</td><td class="num" data-sort="4">4</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="13">13</td><td class="num" data-sort="5">5</td><td class="num" data-sort="5">5</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="30">30</td><td>2</td><td>新加坡須走當地倉；加入共食策略後數位 4→5、預算 5→4，總分不變（見 5.4）</td></tr>
+<tr><td data-sort="2">2</td><td>台灣茶冷泡茶包品牌</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="12">12</td><td class="num" data-sort="5">5</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="30">30</td><td>4</td><td>資本最低</td></tr>
+<tr><td data-sort="3">3</td><td>台式乾拌麵（素食醬包）</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="13">13</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="28">28</td><td>3</td><td>單位經濟最薄</td></tr>
+<tr><td data-sort="4">4</td><td>蒟蒻／低卡機能零食</td><td class="num" data-sort="5">5</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="12">12</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="28">28</td><td>8</td><td>回購不穩</td></tr>
+<tr><td data-sort="5">5</td><td>痘痘貼／水膠體貼片</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="11">11</td><td class="num" data-sort="5">5</td><td class="num" data-sort="5">5</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="28">28</td><td>15</td><td>台灣優勢低、價格戰</td></tr>
+<tr><td data-sort="6">6</td><td>DIY 珍奶組（B2C，新增，取代 B2B）</td><td class="num" data-sort="5">5</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="12">12</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="27">27</td><td>新增</td><td>送禮型、回購弱；含奶粉受部分渠道限制；需 Nutri-Grade 標示</td></tr>
+<tr><td data-sort="7">7</td><td>人用保健食品</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="11">11</td><td class="num" data-sort="4">4</td><td class="num" data-sort="5">5</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="27">27</td><td>11</td><td>宣稱法規、馬來西亞註冊重</td></tr>
+<tr><td data-sort="8">8</td><td>機能沖泡飲品</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="11">11</td><td class="num" data-sort="4">4</td><td class="num" data-sort="5">5</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="27">27</td><td>14</td><td>同質化、Nutri-Grade</td></tr>
+<tr><td data-sort="9">9</td><td>女性生理用品</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="12">12</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="26">26</td><td>9</td><td>部分國家屬醫材</td></tr>
+<tr><td data-sort="10">10</td><td>常溫素食調理包（新增）</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="12">12</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="26">26</td><td>新增</td><td>殺菌軟袋代工量大</td></tr>
+<tr><td data-sort="11">11</td><td>個人洗沐／頭皮護理</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="11">11</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="25">25</td><td>12</td><td>紅海</td></tr>
+<tr class="muted-row"><td data-sort="12">12</td><td>手搖飲原料 B2B</td><td class="num" data-sort="5">5</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="14">14</td><td class="num" data-sort="3">3</td><td class="num" data-sort="2">2</td><td class="num" data-sort="3">3</td><td class="num" data-sort="2">2</td><td class="num total" data-sort="24">24</td><td>1</td><td>不符條件（B2B）</td></tr>
+<tr><td data-sort="13">13</td><td>精品咖啡烘豆訂閱</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="2">2</td><td class="num" data-sort="10">10</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="2">2</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="24">24</td><td>17</td><td>新鮮度</td></tr>
+<tr><td data-sort="14">14</td><td>寵物用品耐久財</td><td class="num" data-sort="4">4</td><td class="num" data-sort="1">1</td><td class="num" data-sort="4">4</td><td class="num" data-sort="9">9</td><td class="num" data-sort="3">3</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num" data-sort="4">4</td><td class="num total" data-sort="24">24</td><td>20</td><td>非消耗品</td></tr>
+<tr><td data-sort="15">15</td><td>銀髮營養與介護軟食</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="2">2</td><td class="num" data-sort="11">11</td><td class="num" data-sort="3">3</td><td class="num" data-sort="3">3</td><td class="num" data-sort="2">2</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="22">22</td><td>10</td><td>出海難</td></tr>
+<tr><td data-sort="16">16</td><td>伴手禮烘焙</td><td class="num" data-sort="5">5</td><td class="num" data-sort="2">2</td><td class="num" data-sort="3">3</td><td class="num" data-sort="10">10</td><td class="num" data-sort="3">3</td><td class="num" data-sort="3">3</td><td class="num" data-sort="3">3</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="22">22</td><td>18</td><td>回購低</td></tr>
+<tr><td data-sort="17">17</td><td>成人失禁／銀髮衛生耗材</td><td class="num" data-sort="5">5</td><td class="num" data-sort="5">5</td><td class="num" data-sort="2">2</td><td class="num" data-sort="12">12</td><td class="num" data-sort="1">1</td><td class="num" data-sort="3">3</td><td class="num" data-sort="2">2</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="21">21</td><td>7</td><td>資本高</td></tr>
+<tr><td data-sort="18">18</td><td>嬰幼兒耗材</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="2">2</td><td class="num" data-sort="11">11</td><td class="num" data-sort="2">2</td><td class="num" data-sort="3">3</td><td class="num" data-sort="2">2</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="21">21</td><td>16</td><td>法規嚴</td></tr>
+<tr class="muted-row"><td data-sort="19">19</td><td>專業清潔耗材 B2B</td><td class="num" data-sort="5">5</td><td class="num" data-sort="5">5</td><td class="num" data-sort="2">2</td><td class="num" data-sort="12">12</td><td class="num" data-sort="3">3</td><td class="num" data-sort="2">2</td><td class="num" data-sort="1">1</td><td class="num" data-sort="1">1</td><td class="num total" data-sort="19">19</td><td>6</td><td>不符條件（B2B）</td></tr>
+<tr><td data-sort="20">20</td><td>寵物冷凍鮮食</td><td class="num" data-sort="4">4</td><td class="num" data-sort="5">5</td><td class="num" data-sort="2">2</td><td class="num" data-sort="11">11</td><td class="num" data-sort="2">2</td><td class="num" data-sort="2">2</td><td class="num" data-sort="1">1</td><td class="num" data-sort="3">3</td><td class="num total" data-sort="19">19</td><td>13</td><td>冷鏈</td></tr>
+<tr><td data-sort="21">21</td><td>台式冷凍調理食品</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="3">3</td><td class="num" data-sort="12">12</td><td class="num" data-sort="1">1</td><td class="num" data-sort="2">2</td><td class="num" data-sort="1">1</td><td class="num" data-sort="2">2</td><td class="num total" data-sort="18">18</td><td>5</td><td>冷鏈超出預算；Shopee 海外倉頭程禁運冷凍品</td></tr>
+<tr class="muted-row"><td data-sort="22">22</td><td>運動恢復實體服務</td><td class="num" data-sort="5">5</td><td class="num" data-sort="4">4</td><td class="num" data-sort="1">1</td><td class="num" data-sort="10">10</td><td class="num" data-sort="2">2</td><td class="num" data-sort="1">1</td><td class="num" data-sort="1">1</td><td class="num" data-sort="2">2</td><td class="num total" data-sort="16">16</td><td>19</td><td>不符條件（服務）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>主要排名變化</h3>
+      <ul class="plain">
+        <li>手搖飲原料 B2B 由第 1 改列第 12：本輪只做 B2C 品牌。改以新增的「DIY 珍奶組」列第 6；回購較弱，且含奶粉在部分 Shopee 海外倉頭程渠道屬禁運 <span class="tag tag-fact">事實</span>，沖泡飲在新加坡需 Nutri-Grade 標示。</li>
+        <li>寵物機能保健品由第 2 升至第 1：代工量低、可全程電商、訂閱適合用數據經營；扣分在新加坡不能跨境直寄寵物食品。</li>
+        <li>台灣茶冷泡茶包由第 4 升至第 2：啟動資金最低、輕量常溫、兼職最容易。</li>
+        <li>台式乾拌麵維持第 3，但單位經濟最薄。</li>
+        <li>台式冷凍調理食品由第 5 降至第 21：冷鏈超出預算，且 Shopee 海外倉頭程禁運冷凍品。</li>
+        <li>蒟蒻零食、痘痘貼上升，但回購或台灣優勢較弱，列為備選。</li>
+      </ul>
+    </section>
+
+    <section id="top3">
+      <h2>前三名詳細分析</h2>
+
+      <h3>第 1 名：寵物機能保健品（非肉配方）</h3>
+      <p>先做 1–2 支明確痛點的粉劑，例如貓泌尿道保健粉、犬貓腸胃益生菌粉（30 包／盒）；第二階段再加老犬關節軟嚼錠。避開肉類成分，以利新加坡進口（只需製造商不含肉聲明）。魚油是否被 AVS 視為「肉類」尚未查證。目標客群以 25–45 歲都會養貓族與高齡犬飼主為主，台灣先做，新加坡其次。訂閱可參考毛孩時代定期購（前兩期 92 折、第三期起 82 折、可跳過或取消）<span class="tag tag-fact">事實</span>。</p>
+      <p>定價帶：單盒 NT$650–790（台灣）、S$32–39（新加坡）。對標毛孩時代專利泌尿道保健粉 30 包官網 NT$590、原價 NT$700，通路最低約 NT$449。模型假設平均每單約 1.3 盒、客單 NT$880 <span class="tag tag-est">估計</span>。代工廠常見粉劑、軟嚼錠等劑型；逢源生技成品最低約 1,000–3,000 盒（官網或搜尋摘要，二手）。單盒代工成本約 NT$130–180（含包材），需報價確認 <span class="tag tag-est">估計</span>。</p>
+      <h4>啟動資金（M0，估計）</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>項目</th><th class="num">金額</th></tr></thead>
+          <tbody>
+            <tr><td>配方與適口性測試</td><td class="num">8 萬</td></tr>
+            <tr><td>檢驗費（重金屬、微生物、營養成分）</td><td class="num">6 萬</td></tr>
+            <tr><td>包裝設計</td><td class="num">5 萬</td></tr>
+            <tr><td>首批庫存（約 2,000 盒）</td><td class="num">40 萬</td></tr>
+            <tr><td>攝影與影片</td><td class="num">4 萬</td></tr>
+            <tr><td>公司與商標登記</td><td class="num">3 萬</td></tr>
+            <tr><td>官網建置（含訂閱功能）</td><td class="num">3 萬</td></tr>
+            <tr><td>新加坡進口夥伴與英文標示準備</td><td class="num">4 萬</td></tr>
+            <tr><td><strong>合計</strong></td><td class="num"><strong>73 萬</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>加上半年營運資金缺口，基準情境最大資金需求約 74 萬元，悲觀約 82 萬元；建議預留 150 萬元（含新加坡公司或進口商費用與意外支出）<span class="tag tag-est">估計</span>。</p>
+      <p>每單貢獻約 522 元（880 − 成本 200 − 物流 70 − 平台金流 88）。基準獲客成本 650 元，首單即虧，靠回購回本。基準回購（首購後第 1–5 個月仍下單）為 45%／33%／27%／23%／20%。兼職估每週 15–20 小時；出貨交 3PL。科技優勢在訂閱與 cohort 儀表板、廣告素材測試、LINE／WhatsApp 回購提醒。</p>
+      <h4>本方向特有的新加坡步驟</h4>
+      <ol class="steps">
+        <li>不能跨境直寄寵物食品，必須先把貨送進新加坡當地倉（Shopee FBS 或 3PL）。</li>
+        <li>由新加坡進口人每批申請 AVS CCP（S$22），附製造商不含肉聲明、成分表、發票、裝箱單、提單（AVS，2026-11-17 更新）<span class="tag tag-fact">事實</span>。</li>
+        <li>進口登記對寵物食品屬選擇性，但需有 TradeNet 帳號或委託報關代理。</li>
+        <li>首批建議 300–500 盒試水。</li>
+      </ol>
+      <p><strong>主要風險：</strong>不能宣稱治療；台灣已有毛孩時代等品牌，通路價可低到 NT$449；當地備貨的庫存與滯銷風險高於直寄；馬來西亞保健補充品登記門檻高；台灣屬 BSE「控制風險」，含肉產品進新加坡須事前核准，故先做非肉配方。</p>
+
+      <h3>第 2 名：台灣茶冷泡茶包品牌</h3>
+      <p>三支台灣特色茶冷泡茶包（如高山烏龍、東方美人、蜜香紅茶），15 入盒裝，主打辦公室無糖冷泡。客群為 25–40 歲上班族與無糖飲品族群，以及新加坡華人上班族與送禮。</p>
+      <p>定價帶：NT$380–480／盒（台灣）、S$18–24（新加坡）。對標包含劉記茶業 15 入 NT$480、Te'Amo NT$380、京盛宇 NT$780、峨眉鄉農會 NT$155。模型客單 NT$800（約 1.8 盒）<span class="tag tag-est">估計</span>。自有品牌代工約 2,000 包起（官網或搜尋摘要，二手）。模型假設首批 3 支 × 4,000 包＝12,000 包（約 800 盒），單盒成本約 NT$110 <span class="tag tag-est">估計</span>。</p>
+      <h4>啟動資金（M0，估計）</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>項目</th><th class="num">金額</th></tr></thead>
+          <tbody>
+            <tr><td>選茶與打樣</td><td class="num">3 萬</td></tr>
+            <tr><td>農藥殘留檢驗（3 支）</td><td class="num">2.5 萬</td></tr>
+            <tr><td>包裝設計</td><td class="num">5 萬</td></tr>
+            <tr><td>首批庫存（約 800 盒）</td><td class="num">8.8 萬</td></tr>
+            <tr><td>攝影與影片</td><td class="num">4 萬</td></tr>
+            <tr><td>公司與商標登記</td><td class="num">3 萬</td></tr>
+            <tr><td>官網建置</td><td class="num">3 萬</td></tr>
+            <tr><td>新加坡進口夥伴與英文標示準備</td><td class="num">4 萬</td></tr>
+            <tr><td><strong>合計</strong></td><td class="num"><strong>33.3 萬</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>基準最大資金需求約 44 萬元、悲觀約 56 萬元；建議預留 100 萬元 <span class="tag tag-est">估計</span>。每單貢獻約 450 元，基準獲客成本 600 元。兼職可經營性最高，估每週 10–15 小時。無糖茶不需要 Nutri-Grade；加糖或調味茶要計算等級。茶包也可測試跨境直寄，但食品屬敏感貨，清關由誰當進口人仍待查證。</p>
+      <p><strong>主要風險：</strong>茶葉出口 2024 年下滑約 15%；低價競品多，品牌溢價要靠故事與設計；農藥殘留標準因市場而異；拼配茶的產地標示有風險。</p>
+
+      <h3>第 3 名：台式乾拌麵（素食醬包）</h3>
+      <p>3 種口味素食乾拌麵（如麻醬、蔥油、椒麻），4 入／袋。素食醬可避開肉品進口限制，也方便之後評估進馬來西亞（清真另計）。客群為外食族、海外台灣人與華人、宵夜族。</p>
+      <p>定價帶：NT$220–260／袋（台灣）、S$9–12（新加坡）。對標曾拌麵香蔥椒麻 4 入 PChome 售價 NT$178、原價 NT$248。模型客單 NT$720（約 3 袋）<span class="tag tag-est">估計</span>。可先用公版醬包小量測試，驗證後再做客製醬包（MOQ 約 1 萬片級）。模型假設 10,000 片 ≈ 2,500 袋，單袋成本約 NT$75 <span class="tag tag-est">估計</span>。</p>
+      <h4>啟動資金（M0，估計）</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>項目</th><th class="num">金額</th></tr></thead>
+          <tbody>
+            <tr><td>醬料配方開發</td><td class="num">6 萬</td></tr>
+            <tr><td>營養標示與微生物檢驗</td><td class="num">3 萬</td></tr>
+            <tr><td>包裝設計與印刷版</td><td class="num">6 萬</td></tr>
+            <tr><td>首批庫存（約 2,500 袋）</td><td class="num">18.75 萬</td></tr>
+            <tr><td>攝影與影片</td><td class="num">4 萬</td></tr>
+            <tr><td>公司與商標登記</td><td class="num">3 萬</td></tr>
+            <tr><td>官網建置</td><td class="num">3 萬</td></tr>
+            <tr><td>新加坡進口夥伴與英文標示準備</td><td class="num">4 萬</td></tr>
+            <tr><td><strong>合計</strong></td><td class="num"><strong>47.75 萬</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>每單貢獻約 333 元，基準獲客成本 500 元，單位經濟最薄。建議先找新加坡亞洲超市或台灣館寄售、團購，再上 Shopee 與 Lazada。兼職估每週 15–20 小時（破損客訴與通路洽談較多）。</p>
+      <p><strong>主要風險：</strong>又重又低客單，只靠廣告很難回本；曾拌麵、KiKi、阿舍等已在新加坡；公版醬包差異化低，客製醬包起訂量高。</p>
+    </section>
+
+    <section id="cashflow">
+      <h2>每月現金流與資金缺口</h2>
+      <p>以下皆為 <span class="tag tag-est">估計</span> 模型試算，不是預測，也不保證能達到。M0 是上市前準備（約 2–3 個月兼職完成開發與首批，現金一次付出）；M1–M3 只賣台灣，M4 起加新加坡。創辦人兼職不支薪。詳細假設見下方。</p>
+      <div class="card chart-panel">
+        <div class="chart-toolbar">
+          <label>方向
+            <select id="cf-dir"></select>
+          </label>
+          <div class="legend">
+            <span><i class="leg-opt"></i>樂觀</span>
+            <span><i class="leg-base"></i>基準</span>
+            <span><i class="leg-pess"></i>悲觀</span>
+          </div>
+        </div>
+        <h3 style="margin-top:0">累計現金（含 M0 啟動投入）</h3>
+        <p class="note">曲線愈接近零，代表愈接近回本。低點就是最大資金缺口。單位：萬元。</p>
+        <div id="chart-cum"></div>
+        <h3>營運現金流（毛利口徑）</h3>
+        <p class="note">營收 − 銷貨成本 − 物流平台費 − 廣告 − 固定費。未扣當月補貨付現。單位：萬元。</p>
+        <div id="chart-ops"></div>
+      </div>
+      <h3>摘要（估計）</h3>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>方向</th><th>情境</th>
+              <th class="num">M0 啟動投入</th>
+              <th class="num">最大資金缺口</th>
+              <th>營運現金流首次轉正</th>
+              <th class="num">M6 累計現金</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>寵物機能保健品</td><td>樂觀</td><td class="num pos">73 萬 <span class=est>估</span></td><td class="num neg">−73 萬 <span class=est>估</span></td><td>1</td><td class="num neg">−3.8 萬 <span class=est>估</span></td></tr>
+<tr><td>寵物機能保健品</td><td>基準</td><td class="num pos">73 萬 <span class=est>估</span></td><td class="num neg">−73.5 萬 <span class=est>估</span></td><td>3</td><td class="num neg">−35.6 萬 <span class=est>估</span></td></tr>
+<tr><td>寵物機能保健品</td><td>悲觀</td><td class="num pos">73 萬 <span class=est>估</span></td><td class="num neg">−81.6 萬 <span class=est>估</span></td><td>6個月內未達</td><td class="num neg">−81.6 萬 <span class=est>估</span></td></tr>
+<tr><td>台灣茶冷泡茶包</td><td>樂觀</td><td class="num pos">33.3 萬 <span class=est>估</span></td><td class="num neg">−33.7 萬 <span class=est>估</span></td><td>2</td><td class="num neg">−3.8 萬 <span class=est>估</span></td></tr>
+<tr><td>台灣茶冷泡茶包</td><td>基準</td><td class="num pos">33.3 萬 <span class=est>估</span></td><td class="num neg">−43.6 萬 <span class=est>估</span></td><td>5</td><td class="num neg">−39.6 萬 <span class=est>估</span></td></tr>
+<tr><td>台灣茶冷泡茶包</td><td>悲觀</td><td class="num pos">33.3 萬 <span class=est>估</span></td><td class="num neg">−55.8 萬 <span class=est>估</span></td><td>6個月內未達</td><td class="num neg">−55.8 萬 <span class=est>估</span></td></tr>
+<tr><td>台式乾拌麵（素食醬）</td><td>樂觀</td><td class="num pos">47.8 萬 <span class=est>估</span></td><td class="num neg">−52.4 萬 <span class=est>估</span></td><td>2</td><td class="num neg">−32.9 萬 <span class=est>估</span></td></tr>
+<tr><td>台式乾拌麵（素食醬）</td><td>基準</td><td class="num pos">47.8 萬 <span class=est>估</span></td><td class="num neg">−66.3 萬 <span class=est>估</span></td><td>6個月內未達</td><td class="num neg">−66.3 萬 <span class=est>估</span></td></tr>
+<tr><td>台式乾拌麵（素食醬）</td><td>悲觀</td><td class="num pos">47.8 萬 <span class=est>估</span></td><td class="num neg">−80.6 萬 <span class=est>估</span></td><td>6個月內未達</td><td class="num neg">−80.6 萬 <span class=est>估</span></td></tr>
+<tr><td>寵物保健品＋人寵共食組（M4起）</td><td>樂觀</td><td class="num pos">73 萬 <span class=est>估</span></td><td class="num neg">−73 萬 <span class=est>估</span></td><td>1</td><td class="num neg">−9.4 萬 <span class=est>估</span></td></tr>
+<tr><td>寵物保健品＋人寵共食組（M4起）</td><td>基準</td><td class="num pos">73 萬 <span class=est>估</span></td><td class="num neg">−89.2 萬 <span class=est>估</span></td><td>3</td><td class="num neg">−89.2 萬 <span class=est>估</span></td></tr>
+<tr><td>寵物保健品＋人寵共食組（M4起）</td><td>悲觀</td><td class="num pos">73 萬 <span class=est>估</span></td><td class="num neg">−103.8 萬 <span class=est>估</span></td><td>6個月內未達</td><td class="num neg">−100.4 萬 <span class=est>估</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>共通假設</h3>
+      <ul class="plain">
+        <li>新客 ＝ 廣告費 ÷ 獲客成本 ×（1＋自然流量比例）。自然流量：樂觀 25%、基準 15%、悲觀 5%。</li>
+        <li>獲客成本：樂觀為基準 ×0.7、悲觀 ×1.45；新加坡為台灣的 1.25 倍。</li>
+        <li>回購參考 Recharge 首兩次續訂各流失 24.1%、27.1% <span class="tag tag-fact">事實</span>，但一次性購買者也算在內，模型比例更低 <span class="tag tag-est">估計</span>。</li>
+        <li>平台與金流：台灣混合 10%；新加坡 19%（當地倉佣金等，部分為二手整理）。新加坡另加落地成本。首店 6 個月免佣金未計入（保守）。</li>
+        <li>首批 MOQ 在 M0 付現；庫存低於 1.5 個月用量時，以 MOQ 補貨並當月付現。</li>
+        <li>未計：平台撥款延遲、退貨、匯損、新加坡公司設立費（待查）、商品責任險。</li>
+      </ul>
+    </section>
+
+    <section id="sea">
+      <h2>新加坡／馬來西亞進入條件</h2>
+      <p>首站建議新加坡，第二站馬來西亞。泰國、菲律賓、越南、印尼本輪未深入查關稅與寵物食品規定，暫緩。</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>國家</th><th>食品法規</th><th>寵物食品</th><th>平台</th><th>關稅與稅</th><th>結論</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>新加坡</td>
+              <td>低：加工食品進口登記免費、約 1 個工作天；需新加坡公司（ACRA／UEN）與每批進口許可（CCP）</td>
+              <td>每批需 AVS 的 CCP（S$22）；非肉產品附製造商聲明與成分表；含肉須事前核准。Shopee 新加坡 2026-03-30 起禁止跨境寄送寵物食品，只能走當地倉</td>
+              <td>Shopee 52%、Lazada 36%（2025，部分為二手）。TikTok Shop 本土店需新加坡公民（二手資料）</td>
+              <td>ASTEP：台灣輸星全面零關稅；低價進口貨 9% GST</td>
+              <td>首站</td>
+            </tr>
+            <tr>
+              <td>馬來西亞</td>
+              <td>中：標示用馬來文或英文，需馬國進口商；清真非強制但影響通路</td>
+              <td>含動物原料或保健補充品需 DVS 核准、動物飼料局登記、每批 MAQIS 許可</td>
+              <td>2025 年平台交易額 170 億美元、成長 47.6%；Shopee 53%、TikTok Shop 38%。外國人可設公司開 TikTok Shop 本土店</td>
+              <td>無台馬 FTA；網購 RM500 以下低價貨 10% 銷售稅</td>
+              <td>第二站</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>為什麼先新加坡</h3>
+      <ul class="plain">
+        <li><span class="tag tag-fact">事實</span> ASTEP 自 2014-04-19 生效，新加坡對台灣所有進口產品零關稅。</li>
+        <li><span class="tag tag-fact">事實</span> 加工食品（不含肉、魚、蔬果）進口登記免費、效期 1 年；每批貨需申請 CCP。以包裹寄送商業販售也視為進口。</li>
+        <li><span class="tag tag-fact">事實</span> 新加坡人均所得 2024 年 90,689 美元（工商時報引駐星大使，2025-09-03）。</li>
+        <li><span class="tag tag-rumor">傳聞</span> 新加坡平台電商 2025 年 59 億美元、年增 21%，Shopee 52%、Lazada 36%（媒體轉述）。東南亞整體平台電商 2025 年 1,576 億美元 <span class="tag tag-fact">事實</span>（Momentum Works，2026-04-14）。</li>
+        <li>限制：寵物食品不能跨境直寄 <span class="tag tag-fact">事實</span>；TikTok Shop 本土店公民限制為二手資料；市場小（寵物約 89 萬隻，Euromonitor 經二手），量做大要接著進馬來西亞。</li>
+      </ul>
+      <h3>三個方向共通的進入步驟（約第 4–6 個月）</h3>
+      <ol class="steps">
+        <li>第 1–3 個月先在台灣上市驗證（官網＋蝦皮），確認回購率與獲客成本。</li>
+        <li>第 3 個月決定進口人：找新加坡進口商或 3PL，或自設新加坡公司（外國人需當地居民董事，成本待查）。不建議借用他人帳號。</li>
+        <li>確認產品可進口：食品用 SFA 分類；寵物產品準備「不含肉」聲明與成分表。</li>
+        <li>做英文標籤；沖泡飲品計算 Nutri-Grade 等級。</li>
+        <li>首批以空運或海運併貨送到新加坡 3PL 或 Shopee FBS，每批申請 CCP。</li>
+        <li>上架 Shopee 新加坡（首店 6 個月免佣金、每月上限 500 單，2026-07-01 起）、Lazada 與官網。</li>
+        <li>第 6 個月檢視新加坡獲客成本與回購，再決定是否加碼或啟動馬來西亞。</li>
+      </ol>
+    </section>
+
+    <section id="shared">
+      <h2>人寵共食策略</h2>
+      <p>結論：共食值得做，但只適合作為寵物方向「第二階段的差異化與客單價工具」，不建議當開局主力。加入後寵物方向仍排第 1 名，總分仍是 30：數位槓桿 4→5（話題性），預算適配 5→4（多一條代工線與最低訂量）。</p>
+      <h3>產品形式比較</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>形式</th><th>適配度</th><th>理由</th></tr></thead>
+          <tbody>
+            <tr><td>A. 同款零食「人版＋寵物版」雙 SKU，合售「一起吃組」</td><td>高（建議）</td><td>兩邊各自合規、標示清楚；可放進現有訂閱當加購。人版在食品廠、寵物版在寵物食品廠生產。</td></tr>
+            <tr><td>B. 單一產品標 human-grade 寵物零食</td><td>中</td><td>台灣食品工廠不得同時製造非食品；宣稱需有依據。</td></tr>
+            <tr><td>C. 共享食材「一魚兩吃」</td><td>中低</td><td>故事性強，但水產進新加坡：人版與含肉寵物版都要核准來源。</td></tr>
+            <tr><td>D. 共食餐盒訂閱（冷凍鮮食）</td><td>低</td><td>冷鏈超出 100–300 萬預算；Shopee 海外倉頭程禁運冷凍品；兼職難經營。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>對回購、客單與資金缺口的影響（估計）</h3>
+      <p>模型假設 M4 起平均客單由 NT$880 升至 NT$1,000，並另投入 25 萬元開發第二條線與首批。獲客成本假設降 10%，尚未驗證。回購率不調高（保守）。</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>情境</th>
+              <th class="num">只做保健品：M6 營運現金流</th>
+              <th class="num">加共食組：M6 營運現金流</th>
+              <th class="num">只做保健品：最大缺口</th>
+              <th class="num">加共食組：最大缺口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>樂觀</td><td class="num pos">20.1 萬 <span class="est">估</span></td><td class="num pos">27.1 萬 <span class="est">估</span></td><td class="num neg">−73 萬 <span class="est">估</span></td><td class="num neg">−73 萬 <span class="est">估</span></td></tr>
+            <tr><td>基準</td><td class="num pos">5.5 萬 <span class="est">估</span></td><td class="num pos">9.5 萬 <span class="est">估</span></td><td class="num neg">−73.5 萬 <span class="est">估</span></td><td class="num neg">−89.2 萬 <span class="est">估</span></td></tr>
+            <tr><td>悲觀</td><td class="num neg">−3.6 萬 <span class="est">估</span></td><td class="num neg">−1.6 萬 <span class="est">估</span></td><td class="num neg">−81.6 萬 <span class="est">估</span></td><td class="num neg">−103.8 萬 <span class="est">估</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>共食組讓每月營運現金流變好，但最大資金缺口增加約 16–22 萬元；悲觀約 104 萬元，仍在 300 萬元預算內。建議等第 1–3 個月保健品回購數據達標再加。</p>
+      <h3>法規重點</h3>
+      <ul class="plain">
+        <li><span class="tag tag-fact">事實</span> 台灣食安法第 10 條：食品工廠不得於同一廠址及廠房同時從事非食品之製造。寵物食品屬非食品，因此人版與寵物版必須分廠生產。</li>
+        <li><span class="tag tag-fact">事實</span> 寵物食品目前由動物保護法管理（申報、標示、廣告不得誇大）。「寵物食品管理法」草案尚未成為法律（截至 2026-10-14，行政院版尚未送立法院）。</li>
+        <li><span class="tag tag-gap">未驗證</span> 單一產品是否可同時標示為人類食品與寵物食品，在台灣與新加坡都尚未向主管機關確認。最穩妥是雙 SKU，各自標示。</li>
+        <li>新加坡：人版歸 SFA、寵物版歸 AVS，雙 SKU 會走兩套許可。</li>
+      </ul>
+      <h3>安全控管（建議）</h3>
+      <p><span class="tag tag-fact">事實</span> ASPCA 與 FDA 列出不應給寵物的人類食物，包括蔥蒜韭、葡萄、巧克力、咖啡因（含茶）、木糖醇等。因此第 2 名茶品牌不做共食延伸。寵物版不加鹽、不加糖；人版若要調味，用獨立調味包並標明「人用，請勿給寵物」。初期配方以狗為主或犬貓共用的極簡配方。短影音不得示範餵食人版，也不得做療效宣稱。</p>
+      <h3>案例查證</h3>
+      <ul class="plain">
+        <li>日本森永製菓 2026-03-03 推出人與愛犬同款點心，食品工廠製造、獸醫監修 <span class="tag tag-fact">事實</span>（公司新聞稿）。</li>
+        <li>美國 HumDog、TWOSHARE、ShareSnax、Dr. Goodpet 等小品牌商品頁存在，規模未公開。</li>
+        <li>台灣妮妮家「2 EAT TOGETHER」官網有共食冷凍餐包 <span class="tag tag-fact">事實</span>，銷量不明。</li>
+        <li>The Farmer's Dog 與 Ollie 的營收數字來自媒體或二手，屬 <span class="tag tag-rumor">傳聞</span>；Ollie 被 Agrolimen 收購為事實，估值與營收細節仍見於媒體。</li>
+      </ul>
+    </section>
+
+    <section id="shopee">
+      <h2>Shopee 新加坡售價帶</h2>
+      <div class="placeholder">
+        <div class="status">查詢中</div>
+        <p>正在查 Shopee 新加坡「寵物保健品」與「茶包」的售價分布、代表商品連結，以及台灣出貨商品落在哪個價位，並對照本頁假設售價。</p>
+        <p class="note" style="margin-bottom:0">這項查詢是你點名要繼續做的下一步。資料回來後會補上本區，不會改動你沒要求更新的其他結論。</p>
+      </div>
+    </section>
+
+    <section id="risks">
+      <h2>風險與尚未驗證的事項</h2>
+      <h3>共同風險</h3>
+      <ul class="plain">
+        <li>AI 對實體消耗品的主要衝擊，不在被軟體取代，而在行銷內容變便宜、新品牌變多、廣告競價變貴，以及購物助理可能削弱品牌溢價。</li>
+        <li>現金流高度依賴獲客成本與第二單回購。若 CAC 明显高于假設，或回購不到約 45%，半年打平會落空。</li>
+        <li>新加坡需要當地進口人；公司設立與董事費用尚未查到。</li>
+        <li>模型未計退貨、匯損、撥款延遲與保險。</li>
+      </ul>
+      <h3>資料缺口（尚未驗證）</h3>
+      <ol class="plain">
+        <li>代工報價與實際最低訂量只來自公開官網或搜尋摘要，單位成本為估計。</li>
+        <li>新加坡公司設立、當地居民董事、3PL 擔任進口人的費用都還沒查到。</li>
+        <li>Shopee 新加坡跨境直寄食品（茶、乾拌麵）是否需要賣家自備 SFA 登記、由誰擔任進口人，待確認。</li>
+        <li>魚油等水產原料是否被 AVS 視為「肉類」，待確認。</li>
+        <li>台灣與新加坡的實際獲客成本與回購率沒有公開數據；建議第 1–2 個月用 3–5 萬元廣告實測。</li>
+        <li>泰、菲、越、印尼的關稅與寵物食品規定未深入查。</li>
+        <li>新加坡各品類 Shopee 售價帶尚未系統性調查（見上節，查詢中）。</li>
+        <li>單一產品同時標示為人類食品與寵物食品，在台灣與新加坡是否可行，需向主管機關確認；同時具備食品廠與寵物食品廠的台灣代工與 MOQ 尚未查到。</li>
+        <li>部分數字（新加坡平台電商規模、TikTok Shop 公民限制、部分代工 MOQ）來自二手整理，已標註。</li>
+      </ol>
+    </section>
+
+    <section id="sources">
+      <h2>來源清單</h2>
+      <p>第二輪共 77 項來源。連結指向原始頁面，不代表本頁認可其全部內容。部分頁面可能更新或需另行開啟。</p>
+      <ol class="src-list">
+        <li><span class="src-n">01</span><span class="src-t">GoBusiness：Registration to Import Processed Food Products</span><span class="src-l"><a href="https://licensing.gobusiness.gov.sg/licence-directory/sfa/registration-to-import-processed-food-products-and-food-appliances" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">02</span><span class="src-t">SFA：What You Need to Know for Import of Food</span><span class="src-l"><a href="https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">03</span><span class="src-t">SFA：Import Requirements for Food &amp; Food Products</span><span class="src-l"><a href="https://www.sfa.gov.sg/food-import-export/commercial-imports/import-requirements-for-food-food-products" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">04</span><span class="src-t">AVS：Importing pet food（2026-11-17 更新）</span><span class="src-l"><a href="https://avs.nparks.gov.sg/businesses/commercial-importers-exporters/animal-feed/importing-pet-food/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">05</span><span class="src-t">Shopee KR：新加坡寵物食品禁運通知（2026-03-24 2026-05-01 更新）</span><span class="src-l"><a href="https://shopee.kr/edu/article/27304" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">06</span><span class="src-t">Shopee 海外倉官方頭程禁運商品（2025-11-26）</span><span class="src-l"><a href="https://shopee.cn/edu/article/26494" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">07</span><span class="src-t">Shopee 2026 免佣政策（2026-09-02 更新）</span><span class="src-l"><a href="https://shopee.cn/edu/article/26619" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">08</span><span class="src-t">Shopee 部分站點佣金調整（2025-12-22）</span><span class="src-l"><a href="https://shopee.cn/edu/article/26620" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">09</span><span class="src-t">毛利宝：Shopee 佣金與站內推廣費（2026-08-21 第三方整理）</span><span class="src-l"><a href="https://maolibao.com/blog/shopee-commission-and-promotion" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">10</span><span class="src-t">関税ナビ：Shopee 新加坡手續費與運費（2026-10）</span><span class="src-l"><a href="https://kanzeinavi.com/shopee-singapore-fees/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">11</span><span class="src-t">TikTok Shop 東南亞跨境招商政策（2026-09-01 更新）</span><span class="src-l"><a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=8356736327747345" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">12</span><span class="src-t">i-connect：TikTok Shop 跨境新馬（2026-08-15）</span><span class="src-l"><a href="https://www.i-connectweb.com/zh-hant/blog/tiktok-shop-cross-border" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">13</span><span class="src-t">Annie Chan：Opening a TikTok Shop in Southeast Asia（2026-09-05）</span><span class="src-l"><a href="https://anniechantalk.com/blog/open-tiktok-shop-southeast-asia" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">14</span><span class="src-t">Momentum Works：SEA ecommerce 2025（2026-04-14）</span><span class="src-l"><a href="https://thelowdown.momentum.asia/new-report-southeast-asias-platform-ecommerce-reaches-us157-6b-in-2025-with-top-platforms-expanding-share-to-98-8/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">15</span><span class="src-t">Straits Times：Singapore e-commerce platform market expands 21%</span><span class="src-l"><a href="https://www.straitstimes.com/business/singapores-e-commerce-platform-market-expands-by-21-led-by-shopee" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">16</span><span class="src-t">農業部：臺星簽署經濟夥伴協定（2013-11-07）</span><span class="src-l"><a href="https://www.moa.gov.tw/theme_data.php?id=4786&amp;sub_theme=agri&amp;theme=news" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">17</span><span class="src-t">外貿協會：臺星經濟夥伴協定十週年</span><span class="src-l"><a href="https://www.ieatpe.org.tw/magazine/ebook404/asia-focus.html" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">18</span><span class="src-t">IRAS：GST on Imported Low-Value Goods</span><span class="src-l"><a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/gst-on-imported-low-value-goods" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">19</span><span class="src-t">IRAS：Overseas businesses</span><span class="src-l"><a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">20</span><span class="src-t">馬來西亞海關：LVG 指南（2024-08-01）</span><span class="src-l"><a href="https://mylvg.customs.gov.my/uploads/Guide%20Sales%20Tax%20on%20LVG%20Guide%20as%20of%201%C2%A0August%C2%A02024.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">21</span><span class="src-t">馬來西亞 DVS：飼料進口程序（2025-02-25）</span><span class="src-l"><a href="https://www.dvs.gov.my/dvs/resources/user_1/2025/BKPBV/IMPORT%20EKSPORT/Procedure_to_Import_Animal_Feed_into_Malaysia_-_250225.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">22</span><span class="src-t">PinLabel：Malaysia Pet Supplement Compliance（二手）</span><span class="src-l"><a href="https://label.pin-global.com/en/blog/malaysia-pet-supplements" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">23</span><span class="src-t">USDA FAS：Malaysia FAIRS 2025</span><span class="src-l"><a href="https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Kuala+Lumpur_Malaysia_MY2025-0005.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">24</span><span class="src-t">泰國 FDA：Food importation</span><span class="src-l"><a href="https://en.fda.moph.go.th/our-services-new/food-importation" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">25</span><span class="src-t">菲律賓 FDA：CPR 申請要件</span><span class="src-l"><a href="https://www.fda.gov.ph/wp-content/uploads/2021/03/Food-Registration-Requirements-to-secure-Certificate-of-Product-Registration.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">26</span><span class="src-t">澳洲 DFAT：Complying with Indonesian halal requirements</span><span class="src-l"><a href="https://www.dfat.gov.au/geo/indonesia/complying-indonesian-halal-requirements" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">27</span><span class="src-t">BPJPH：PP 40 Tahun 2026 清真分階段</span><span class="src-l"><a href="https://bpjph.halal.go.id/read/penyesuaian-penahapan-kewajiban-sertifikasi-halal-diatur-dalam-pp-40-tahun-2026-begini-rinciannya" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">28</span><span class="src-t">HPB：Nutri-Grade</span><span class="src-l"><a href="https://www.hpb.gov.sg/healthy-living/food-and-beverage/nutri-grade/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">29</span><span class="src-t">WOAH：BSE 風險狀態決議（2026）</span><span class="src-l"><a href="https://www.woah.org/app/uploads/2026/06/gs93-2026-res-23-tech-bse-status-en.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">30</span><span class="src-t">WOAH：FMD 狀態決議（2025）</span><span class="src-l"><a href="https://www.woah.org/app/uploads/2025/06/92gs-2025-res-13-tech-fmd-status-final-en.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">31</span><span class="src-t">GlobalPETS：Singapore pet industry（2025-11-27）</span><span class="src-l"><a href="https://globalpetindustry.com/news/market-update-the-latest-developments-in-the-singaporean-pet-industry/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">32</span><span class="src-t">工商時報：從超市到電商 台灣味熱銷新加坡（2025-09-03）</span><span class="src-l"><a href="https://www.ctee.com.tw/news/20250903700290-439901" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">33</span><span class="src-t">工商時報：蝦皮助 1,500 個台灣品牌攻星馬（2019-04-22）</span><span class="src-l"><a href="https://www.ctee.com.tw/news/20190422700424-431401" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">34</span><span class="src-t">Hashmeta：Facebook statistics Singapore（2025）</span><span class="src-l"><a href="https://hashmeta.com/blog/facebook-statistics-singapore-essential-platform-insights-for-marketers/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">35</span><span class="src-t">富昱寵物：寵物保健食品開發全攻略（2025-06-25）</span><span class="src-l"><a href="https://fue-pet.com/cht/blog/market-trend/pet-ODM-1" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">36</span><span class="src-t">逢源生技 FAQ</span><span class="src-l"><a href="https://www.wel-pet.com/qa" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">37</span><span class="src-t">鴻積寵物 FAQ</span><span class="src-l"><a href="https://hongjipet.com/faq.html" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">38</span><span class="src-t">立富實業 受託生產</span><span class="src-l"><a href="https://www.lifu-noodle.com/%E5%8F%97%E8%A8%97%E7%94%9F%E7%94%A2/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">39</span><span class="src-t">三風製麵 OEM／ODM</span><span class="src-l"><a href="https://www.shanfeng.com.tw/pages/shanfeng-foods-oemodm" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">40</span><span class="src-t">面相館：乾拌麵收費計價方式（2022-02-11）</span><span class="src-l"><a href="https://baoduoduo.com.tw/2022/02/11/%e5%a6%82%e4%bd%95%e5%81%9a%e8%87%aa%e5%b7%b1%e5%93%81%e7%89%8c%e7%9a%84%e4%b9%be%e6%8b%8c%e9%ba%b5-1-%e4%b9%be%e6%8b%8c%e9%ba%b5%e6%94%b6%e8%b2%bb%e8%a8%88%e5%83%b9%e6%96%b9%e5%bc%8f/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">41</span><span class="src-t">新鳳鳴：冷泡茶包代工（低 MOQ）</span><span class="src-l"><a href="https://www.fm2tea.com/blog/17116" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">42</span><span class="src-t">信屋茶研：茶包代工流程</span><span class="src-l"><a href="https://www.shinwutealab.com/post/tea-bag-oem-process" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">43</span><span class="src-t">ACE TEA：茶包代工</span><span class="src-l"><a href="https://twacetea.com/customization/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">44</span><span class="src-t">卜立：品牌電商珍珠代工</span><span class="src-l"><a href="https://www.pulyfood.com/zh_TW/brand-ecommerce" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">45</span><span class="src-t">台灣安亞：ODM &amp; OBM 代工</span><span class="src-l"><a href="https://www.anyatpe.com/odm-obm%e4%bb%a3%e5%b7%a5/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">46</span><span class="src-t">BOBA CHiC：珍奶品牌代工</span><span class="src-l"><a href="https://www.bobachictw.com/zh_TW/oem-odm" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">47</span><span class="src-t">毛孩時代：專利泌尿道保健粉</span><span class="src-l"><a href="https://www.petstimes.com.tw/products/urinary-tract-health" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">48</span><span class="src-t">毛孩時代：飼料定期購</span><span class="src-l"><a href="https://www.petstimes.com.tw/pages/dryfood-subscription" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">49</span><span class="src-t">劉記茶業：阿里山高山烏龍茶包 15 入</span><span class="src-l"><a href="https://www.liujitea.com.tw/products/%E9%98%BF%E9%87%8C%E5%B1%B1%E9%AB%98%E5%B1%B1%E7%83%8F%E9%BE%8D%E8%8C%B6%E5%8C%85-20240103162628" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">50</span><span class="src-t">京盛宇：東方美人原葉袋茶 15 入</span><span class="src-l"><a href="https://www.jsy-tea.com/products/oriental-beauty-glow-of-tea%EF%BD%9Ctea-bags" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">51</span><span class="src-t">PChome：曾拌麵香蔥椒麻 4 入</span><span class="src-l"><a href="https://24h.pchome.com.tw/prod/DBAY1C-A900A5RV5" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">52</span><span class="src-t">SubJolt 整理 Recharge 留存基準（2026-11）</span><span class="src-l"><a href="https://www.subjolt.com/guides/dtc-subscription-retention/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">53</span><span class="src-t">AAFCO：Standard for &quot;Human Grade&quot; Pet Food</span><span class="src-l"><a href="https://www.aafco.org/wp-content/uploads/2023/01/AAFCO_Human_Grade_Standards_AMS.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">54</span><span class="src-t">AAFCO：Human Grade Claim FAQ（2024-12）</span><span class="src-l"><a href="https://aafco.org/wp-content/uploads/2024/12/hg_DOC.pdf" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">55</span><span class="src-t">PitchBook：The Farmer&#x27;s Dog 年化營收逾 10 億美元</span><span class="src-l"><a href="https://pitchbook.com/news/articles/pet-food-farmers-dog-profits-more-than-1b-annualized-revenue" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">56</span><span class="src-t">Contrary Research：The Farmer&#x27;s Dog（2025-07-10）</span><span class="src-l"><a href="https://research.contrary.com/company/the-farmers-dog" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">57</span><span class="src-t">Il Giornale d&#x27;Italia：Agrolimen 收購 Ollie（2026-02-06）</span><span class="src-l"><a href="https://www.ilgiornaleditalia.it/news/mondo-imprese/770924/agrolimen-acquisisce-ollie-per-600-milioni-con-ricavi-2025-a-225-milioni-multiplo-2-7x-e-ritorni-oltre-10x-per-gli-investitori-iniziali.html" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">58</span><span class="src-t">Tridge：Agrolimen acquires Ollie（2026-02-09）</span><span class="src-l"><a href="https://www.tridge.com/news/the-owner-of-affinity-pet-care-acquires-the--upzpkq" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">59</span><span class="src-t">Interplay：Ollie Is Acquired By Agrolimen（2026-02-11）</span><span class="src-l"><a href="https://www.interplay.vc/blog/ollie-is-acquired-by-agrolimen" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">60</span><span class="src-t">森永製菓：ひととペットプロジェクト ；新聞稿（2026）</span><span class="src-l"><a href="https://www.morinaga.co.jp/hitotopet/" rel="noopener noreferrer" target="_blank">連結 1</a> · <a href="https://www.morinaga.co.jp/company/newsrelease/detail.php?no=3067" rel="noopener noreferrer" target="_blank">連結 2</a></span></li>
+<li><span class="src-n">61</span><span class="src-t">食品新聞：森永製菓參入寵物市場（2026-03-07）</span><span class="src-l"><a href="https://shokuhin.net/140486/2026/03/07/sonota/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">62</span><span class="src-t">comif（ホットドッグ）</span><span class="src-l"><a href="https://hot-dog.co.jp/comifseries/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">63</span><span class="src-t">HumDog</span><span class="src-l"><a href="https://hum.dog/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">64</span><span class="src-t">TWOSHARE（Amazon）</span><span class="src-l"><a href="https://www.amazon.com/TWOSHARE-Snacks-Pumpkin-Crunchy-Squares/dp/B0FF5ZPSLZ" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">65</span><span class="src-t">ShareSnax</span><span class="src-l"><a href="https://getsharesnax.com/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">66</span><span class="src-t">Dr. Goodpet Pups &#x27;N People（Amazon）</span><span class="src-l"><a href="https://www.amazon.com/Dr-Goodpet-Sb501-People-Snack/dp/B01KYOPA92" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">67</span><span class="src-t">妮妮家 2 EAT TOGETHER</span><span class="src-l"><a href="https://ninija.co/2eattogether/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">68</span><span class="src-t">上報：狗狗乾杯人可食用級寵物品牌</span><span class="src-l"><a href="https://www.upmedia.mg/tw/lifestyle/pets/102023" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">69</span><span class="src-t">食品安全衛生管理法第 10 條</span><span class="src-l"><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=10&amp;pcode=L0040001" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">70</span><span class="src-t">動物保護法（寵物食品條文）</span><span class="src-l"><a href="https://law.moa.gov.tw/LawContent.aspx?id=FL014739" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">71</span><span class="src-t">農業部：寵物食品管理法草案總說明</span><span class="src-l"><a href="https://www.moa.gov.tw/redirect_files.php?id=54137" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">72</span><span class="src-t">立法院：寵物食品管理法草案（委員版）審議進度</span><span class="src-l"><a href="https://ppg.ly.gov.tw/ppg/bills/202110232830000/details" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">73</span><span class="src-t">國會在幹嘛：2026-10-14 經濟委員會質詢逐字稿</span><span class="src-l"><a href="https://openlawmaker.org/s/171316" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">74</span><span class="src-t">ASPCA：People Foods to Avoid Feeding Your Pets</span><span class="src-l"><a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">75</span><span class="src-t">FDA：Paws Off Xylitol</span><span class="src-l"><a href="https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">76</span><span class="src-t">Ollie Blog：Do Our Dogs Crave Variety</span><span class="src-l"><a href="https://blog.ollie.com/food-preferences-impact-dogs-diet/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">77</span><span class="src-t">PMC：Determinants of pet food purchasing decisions</span><span class="src-l"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6515811/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <p>版本：第二輪，2026-12-06 台北。撰寫為自用研究。條件式研究，估計值已標示，不保證報酬。本頁設有 noindex，不供搜尋引擎收錄。</p>
+  </footer>
+  <script type="application/json" id="cf-data">[{"方向":"寵物機能保健品","情境":"樂觀","月份":"M1","台灣新客":137,"新加坡新客":0,"訂單數":137,"營收":120879,"銷貨成本":27473,"變動費用(物流+平台)":21703,"廣告":50000,"固定費用":19000,"營運現金流(毛利口徑)":2703,"補貨付現":0,"當月現金流":30176,"累計現金(含M0啟動投入)":-699824},{"方向":"寵物機能保健品","情境":"樂觀","月份":"M2","台灣新客":165,"新加坡新客":0,"訂單數":240,"營收":211538,"銷貨成本":48077,"變動費用(物流+平台)":37981,"廣告":60000,"固定費用":19000,"營運現金流(毛利口徑)":46481,"補貨付現":0,"當月現金流":94558,"累計現金(含M0啟動投入)":-605266},{"方向":"寵物機能保健品","情境":"樂觀","月份":"M3","台灣新客":192,"新加坡新客":0,"訂單數":342,"營收":300989,"銷貨成本":68407,"變動費用(物流+平台)":54041,"廣告":70000,"固定費用":19000,"營運現金流(毛利口徑)":89541,"補貨付現":0,"當月現金流":157948,"累計現金(含M0啟動投入)":-447319},{"方向":"寵物機能保健品","情境":"樂觀","月份":"M4","台灣新客":192,"新加坡新客":35,"訂單數":455,"營收":400352,"銷貨成本":90989,"變動費用(物流+平台)":74315,"廣告":90000,"固定費用":27000,"營運現金流(毛利口徑)":118048,"補貨付現":0,"當月現金流":209037,"累計現金(含M0啟動投入)":-238282},{"方向":"寵物機能保健品","情境":"樂觀","月份":"M5","台灣新客":192,"新加坡新客":53,"訂單數":558,"營收":490866,"銷貨成本":111560,"變動費用(物流+平台)":93121,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":159184,"補貨付現":400000,"當月現金流":-129255,"累計現金(含M0啟動投入)":-367537},{"方向":"寵物機能保健品","情境":"樂觀","月份":"M6","台灣新客":192,"新加坡新客":53,"訂單數":641,"營收":564418,"銷貨成本":128277,"變動費用(物流+平台)":108043,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":201099,"補貨付現":0,"當月現金流":329376,"累計現金(含M0啟動投入)":-38161},{"方向":"寵物機能保健品","情境":"基準","月份":"M1","台灣新客":88,"新加坡新客":0,"訂單數":88,"營收":77846,"銷貨成本":17692,"變動費用(物流+平台)":13977,"廣告":50000,"固定費用":19000,"營運現金流(毛利口徑)":-22823,"補貨付現":0,"當月現金流":-5131,"累計現金(含M0啟動投入)":-735131},{"方向":"寵物機能保健品","情境":"基準","月份":"M2","台灣新客":106,"新加坡新客":0,"訂單數":146,"營收":128446,"銷貨成本":29192,"變動費用(物流+平台)":23062,"廣告":60000,"固定費用":19000,"營運現金流(毛利口徑)":-2808,"補貨付現":0,"當月現金流":26384,"累計現金(含M0啟動投入)":-708747},{"方向":"寵物機能保健品","情境":"基準","月份":"M3","台灣新客":124,"新加坡新客":0,"訂單數":201,"營收":176711,"銷貨成本":40162,"變動費用(物流+平台)":31728,"廣告":70000,"固定費用":19000,"營運現金流(毛利口徑)":15822,"補貨付現":0,"當月現金流":55983,"累計現金(含M0啟動投入)":-652763},{"方向":"寵物機能保健品","情境":"基準","月份":"M4","台灣新客":124,"新加坡新客":25,"訂單數":263,"營收":231535,"銷貨成本":52622,"變動費用(物流+平台)":43274,"廣告":90000,"固定費用":27000,"營運現金流(毛利口徑)":18639,"補貨付現":0,"當月現金流":71260,"累計現金(含M0啟動投入)":-581503},{"方向":"寵物機能保健品","情境":"基準","月份":"M5","台灣新客":124,"新加坡新客":37,"訂單數":317,"營收":279359,"銷貨成本":63491,"變動費用(物流+平台)":53479,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":35389,"補貨付現":0,"當月現金流":98880,"累計現金(含M0啟動投入)":-482623},{"方向":"寵物機能保健品","情境":"基準","月份":"M6","台灣新客":124,"新加坡新客":37,"訂單數":358,"營收":314735,"銷貨成本":71531,"變動費用(物流+平台)":60776,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":55428,"補貨付現":0,"當月現金流":126959,"累計現金(含M0啟動投入)":-355664},{"方向":"寵物機能保健品","情境":"悲觀","月份":"M1","台灣新客":56,"新加坡新客":0,"訂單數":56,"營收":49019,"銷貨成本":11141,"變動費用(物流+平台)":8801,"廣告":50000,"固定費用":19000,"營運現金流(毛利口徑)":-39923,"補貨付現":0,"當月現金流":-28782,"累計現金(含M0啟動投入)":-758782},{"方向":"寵物機能保健品","情境":"悲觀","月份":"M2","台灣新客":67,"新加坡新客":0,"訂單數":84,"營收":73528,"銷貨成本":16711,"變動費用(物流+平台)":13202,"廣告":60000,"固定費用":19000,"營運現金流(毛利口徑)":-35385,"補貨付現":0,"當月現金流":-18674,"累計現金(含M0啟動投入)":-777456},{"方向":"寵物機能保健品","情境":"悲觀","月份":"M3","台灣新客":78,"新加坡新客":0,"訂單數":109,"營收":96076,"銷貨成本":21836,"變動費用(物流+平台)":17250,"廣告":70000,"固定費用":19000,"營運現金流(毛利口徑)":-32009,"補貨付現":0,"當月現金流":-10174,"累計現金(含M0啟動投入)":-787630},{"方向":"寵物機能保健品","情境":"悲觀","月份":"M4","台灣新客":78,"新加坡新客":17,"訂單數":140,"營收":123270,"銷貨成本":28016,"變動費用(物流+平台)":23307,"廣告":90000,"固定費用":27000,"營運現金流(毛利口徑)":-45053,"補貨付現":0,"當月現金流":-17037,"累計現金(含M0啟動投入)":-804667},{"方向":"寵物機能保健品","情境":"悲觀","月份":"M5","台灣新客":78,"新加坡新客":25,"訂單數":164,"營收":144535,"銷貨成本":32849,"變動費用(物流+平台)":28065,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":-43379,"補貨付現":0,"當月現金流":-10530,"累計現金(含M0啟動投入)":-815198},{"方向":"寵物機能保健品","情境":"悲觀","月份":"M6","台灣新客":78,"新加坡新客":25,"訂單數":179,"營收":157312,"銷貨成本":35753,"變動費用(物流+平台)":30770,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":-36211,"補貨付現":0,"當月現金流":-458,"累計現金(含M0啟動投入)":-815656},{"方向":"台灣茶冷泡茶包","情境":"樂觀","月份":"M1","台灣新客":119,"新加坡新客":0,"訂單數":119,"營收":95238,"銷貨成本":23810,"變動費用(物流+平台)":17857,"廣告":40000,"固定費用":17000,"營運現金流(毛利口徑)":-3429,"補貨付現":0,"當月現金流":20381,"累計現金(含M0啟動投入)":-312619},{"方向":"台灣茶冷泡茶包","情境":"樂觀","月份":"M2","台灣新客":149,"新加坡新客":0,"訂單數":202,"營收":161905,"銷貨成本":40476,"變動費用(物流+平台)":30357,"廣告":50000,"固定費用":17000,"營運現金流(毛利口徑)":24071,"補貨付現":88889,"當月現金流":-24341,"累計現金(含M0啟動投入)":-336960},{"方向":"台灣茶冷泡茶包","情境":"樂觀","月份":"M3","台灣新客":179,"新加坡新客":0,"訂單數":286,"營收":228810,"銷貨成本":57202,"變動費用(物流+平台)":42902,"廣告":60000,"固定費用":17000,"營運現金流(毛利口徑)":51705,"補貨付現":88889,"當月現金流":20019,"累計現金(含M0啟動投入)":-316941},{"方向":"台灣茶冷泡茶包","情境":"樂觀","月份":"M4","台灣新客":179,"新加坡新客":38,"訂單數":381,"營收":304762,"銷貨成本":76190,"變動費用(物流+平台)":59124,"廣告":80000,"固定費用":25000,"營運現金流(毛利口徑)":64448,"補貨付現":88889,"當月現金流":51749,"累計現金(含M0啟動投入)":-265192},{"方向":"台灣茶冷泡茶包","情境":"樂觀","月份":"M5","台灣新客":179,"新加坡新客":57,"訂單數":464,"營收":371333,"銷貨成本":92833,"變動費用(物流+平台)":73488,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":90012,"補貨付現":88889,"當月現金流":93957,"累計現金(含M0啟動投入)":-171236},{"方向":"台灣茶冷泡茶包","情境":"樂觀","月份":"M6","台灣新客":179,"新加坡新客":57,"訂單數":526,"營收":420933,"銷貨成本":105233,"變動費用(物流+平台)":83907,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":116793,"補貨付現":88889,"當月現金流":133137,"累計現金(含M0啟動投入)":-38098},{"方向":"台灣茶冷泡茶包","情境":"基準","月份":"M1","台灣新客":77,"新加坡新客":0,"訂單數":77,"營收":61333,"銷貨成本":15333,"變動費用(物流+平台)":11500,"廣告":40000,"固定費用":17000,"營運現金流(毛利口徑)":-22500,"補貨付現":0,"當月現金流":-7167,"累計現金(含M0啟動投入)":-340167},{"方向":"台灣茶冷泡茶包","情境":"基準","月份":"M2","台灣新客":96,"新加坡新客":0,"訂單數":123,"營收":98133,"銷貨成本":24533,"變動費用(物流+平台)":18400,"廣告":50000,"固定費用":17000,"營運現金流(毛利口徑)":-11800,"補貨付現":0,"當月現金流":12733,"累計現金(含M0啟動投入)":-327433},{"方向":"台灣茶冷泡茶包","情境":"基準","月份":"M3","台灣新客":115,"新加坡新客":0,"訂單數":168,"營收":134167,"銷貨成本":33542,"變動費用(物流+平台)":25156,"廣告":60000,"固定費用":17000,"營運現金流(毛利口徑)":-1531,"補貨付現":88889,"當月現金流":-56878,"累計現金(含M0啟動投入)":-384312},{"方向":"台灣茶冷泡茶包","情境":"基準","月份":"M4","台灣新客":115,"新加坡新客":27,"訂單數":221,"營收":176967,"銷貨成本":44242,"變動費用(物流+平台)":34568,"廣告":80000,"固定費用":25000,"營運現金流(毛利口徑)":-6843,"補貨付現":88889,"當月現金流":-51490,"累計現金(含M0啟動投入)":-435802},{"方向":"台灣茶冷泡茶包","情境":"基準","月份":"M5","台灣新客":115,"新加坡新客":40,"訂單數":266,"營收":212427,"銷貨成本":53107,"變動費用(物流+平台)":42395,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":1925,"補貨付現":0,"當月現金流":55031,"累計現金(含M0啟動投入)":-380771},{"方向":"台灣茶冷泡茶包","情境":"基準","月份":"M6","台灣新客":115,"新加坡新客":40,"訂單數":295,"營收":236367,"銷貨成本":59092,"變動費用(物流+平台)":47473,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":14802,"補貨付現":88889,"當月現金流":-14996,"累計現金(含M0啟動投入)":-395766},{"方向":"台灣茶冷泡茶包","情境":"悲觀","月份":"M1","台灣新客":48,"新加坡新客":0,"訂單數":48,"營收":38621,"銷貨成本":9655,"變動費用(物流+平台)":7241,"廣告":40000,"固定費用":17000,"營運現金流(毛利口徑)":-35276,"補貨付現":0,"當月現金流":-25621,"累計現金(含M0啟動投入)":-358621},{"方向":"台灣茶冷泡茶包","情境":"悲觀","月份":"M2","台灣新客":60,"新加坡新客":0,"訂單數":71,"營收":56772,"銷貨成本":14193,"變動費用(物流+平台)":10645,"廣告":50000,"固定費用":17000,"營運現金流(毛利口徑)":-35066,"補貨付現":0,"當月現金流":-20872,"累計現金(含M0啟動投入)":-379493},{"方向":"台灣茶冷泡茶包","情境":"悲觀","月份":"M3","台灣新客":72,"新加坡新客":0,"訂單數":92,"營收":73959,"銷貨成本":18490,"變動費用(物流+平台)":13867,"廣告":60000,"固定費用":17000,"營運現金流(毛利口徑)":-35398,"補貨付現":0,"當月現金流":-16909,"累計現金(含M0啟動投入)":-396402},{"方向":"台灣茶冷泡茶包","情境":"悲觀","月份":"M4","台灣新客":72,"新加坡新客":18,"訂單數":120,"營收":96009,"銷貨成本":24002,"變動費用(物流+平台)":18958,"廣告":80000,"固定費用":25000,"營運現金流(毛利口徑)":-51951,"補貨付現":88889,"當月現金流":-116838,"累計現金(含M0啟動投入)":-513239},{"方向":"台灣茶冷泡茶包","情境":"悲觀","月份":"M5","台灣新客":72,"新加坡新客":28,"訂單數":140,"營收":112009,"銷貨成本":28002,"變動費用(物流+平台)":22647,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":-53640,"補貨付現":0,"當月現金流":-25637,"累計現金(含M0啟動投入)":-538877},{"方向":"台灣茶冷泡茶包","情境":"悲觀","月份":"M6","台灣新客":72,"新加坡新客":28,"訂單數":150,"營收":120129,"銷貨成本":30032,"變動費用(物流+平台)":24408,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":-49312,"補貨付現":0,"當月現金流":-19279,"累計現金(含M0啟動投入)":-558156},{"方向":"台式乾拌麵（素食醬）","情境":"樂觀","月份":"M1","台灣新客":143,"新加坡新客":0,"訂單數":143,"營收":102857,"銷貨成本":32143,"變動費用(物流+平台)":23143,"廣告":40000,"固定費用":17000,"營運現金流(毛利口徑)":-9429,"補貨付現":0,"當月現金流":22714,"累計現金(含M0啟動投入)":-454786},{"方向":"台式乾拌麵（素食醬）","情境":"樂觀","月份":"M2","台灣新客":179,"新加坡新客":0,"訂單數":236,"營收":169714,"銷貨成本":53036,"變動費用(物流+平台)":38186,"廣告":50000,"固定費用":17000,"營運現金流(毛利口徑)":11493,"補貨付現":0,"當月現金流":64529,"累計現金(含M0啟動投入)":-390257},{"方向":"台式乾拌麵（素食醬）","情境":"樂觀","月份":"M3","台灣新客":214,"新加坡新客":0,"訂單數":329,"營收":236571,"銷貨成本":73929,"變動費用(物流+平台)":53229,"廣告":60000,"固定費用":17000,"營運現金流(毛利口徑)":32414,"補貨付現":187500,"當月現金流":-81157,"累計現金(含M0啟動投入)":-471414},{"方向":"台式乾拌麵（素食醬）","情境":"樂觀","月份":"M4","台灣新客":214,"新加坡新客":46,"訂單數":435,"營收":313200,"銷貨成本":97875,"變動費用(物流+平台)":72975,"廣告":80000,"固定費用":25000,"營運現金流(毛利口徑)":37350,"補貨付現":187500,"當月現金流":-52275,"累計現金(含M0啟動投入)":-523689},{"方向":"台式乾拌麵（素食醬）","情境":"樂觀","月份":"M5","台灣新客":214,"新加坡新客":69,"訂單數":526,"營收":378566,"銷貨成本":118302,"變動費用(物流+平台)":89937,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":55327,"補貨付現":0,"當月現金流":173629,"累計現金(含M0啟動投入)":-350061},{"方向":"台式乾拌麵（素食醬）","情境":"樂觀","月份":"M6","台灣新客":214,"新加坡新客":69,"訂單數":591,"營收":425366,"銷貨成本":132927,"變動費用(物流+平台)":101720,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":75719,"補貨付現":187500,"當月現金流":21146,"累計現金(含M0啟動投入)":-328915},{"方向":"台式乾拌麵（素食醬）","情境":"基準","月份":"M1","台灣新客":92,"新加坡新客":0,"訂單數":92,"營收":66240,"銷貨成本":20700,"變動費用(物流+平台)":14904,"廣告":40000,"固定費用":17000,"營運現金流(毛利口徑)":-26364,"補貨付現":0,"當月現金流":-5664,"累計現金(含M0啟動投入)":-483164},{"方向":"台式乾拌麵（素食醬）","情境":"基準","月份":"M2","台灣新客":115,"新加坡新客":0,"訂單數":143,"營收":102672,"銷貨成本":32085,"變動費用(物流+平台)":23101,"廣告":50000,"固定費用":17000,"營運現金流(毛利口徑)":-19514,"補貨付現":0,"當月現金流":12571,"累計現金(含M0啟動投入)":-470593},{"方向":"台式乾拌麵（素食醬）","情境":"基準","月份":"M3","台灣新客":138,"新加坡新客":0,"訂單數":193,"營收":138773,"銷貨成本":43366,"變動費用(物流+平台)":31224,"廣告":60000,"固定費用":17000,"營運現金流(毛利口徑)":-12818,"補貨付現":0,"當月現金流":30549,"累計現金(含M0啟動投入)":-440044},{"方向":"台式乾拌麵（素食醬）","情境":"基準","月份":"M4","台灣新客":138,"新加坡新客":32,"訂單數":253,"營收":182347,"銷貨成本":56984,"變動費用(物流+平台)":42782,"廣告":80000,"固定費用":25000,"營運現金流(毛利口徑)":-22418,"補貨付現":187500,"當月現金流":-152935,"累計現金(含M0啟動投入)":-592979},{"方向":"台式乾拌麵（素食醬）","情境":"基準","月份":"M5","台灣新客":138,"新加坡新客":48,"訂單數":302,"營收":217339,"銷貨成本":67918,"變動費用(物流+平台)":52058,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":-17637,"補貨付現":0,"當月現金流":50281,"累計現金(含M0啟動投入)":-542697},{"方向":"台式乾拌麵（素食醬）","情境":"基準","月份":"M6","台灣新客":138,"新加坡新客":48,"訂單數":333,"營收":239940,"銷貨成本":74981,"變動費用(物流+平台)":57792,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":-7833,"補貨付現":187500,"當月現金流":-120352,"累計現金(含M0啟動投入)":-663049},{"方向":"台式乾拌麵（素食醬）","情境":"悲觀","月份":"M1","台灣新客":58,"新加坡新客":0,"訂單數":58,"營收":41710,"銷貨成本":13034,"變動費用(物流+平台)":9385,"廣告":40000,"固定費用":17000,"營運現金流(毛利口徑)":-37709,"補貨付現":0,"當月現金流":-24674,"累計現金(含M0啟動投入)":-502174},{"方向":"台式乾拌麵（素食醬）","情境":"悲觀","月份":"M2","台灣新客":72,"新加坡新客":0,"訂單數":83,"營收":59646,"銷貨成本":18639,"變動費用(物流+平台)":13420,"廣告":50000,"固定費用":17000,"營運現金流(毛利口徑)":-39414,"補貨付現":0,"當月現金流":-20775,"累計現金(含M0啟動投入)":-522949},{"方向":"台式乾拌麵（素食醬）","情境":"悲觀","月份":"M3","台灣新客":87,"新加坡新客":0,"訂單數":107,"營收":76956,"銷貨成本":24049,"變動費用(物流+平台)":17315,"廣告":60000,"固定費用":17000,"營運現金流(毛利口徑)":-41408,"補貨付現":0,"當月現金流":-17359,"累計現金(含M0啟動投入)":-540308},{"方向":"台式乾拌麵（素食醬）","情境":"悲觀","月份":"M4","台灣新客":87,"新加坡新客":22,"訂單數":139,"營收":99727,"銷貨成本":31165,"變動費用(物流+平台)":23648,"廣告":80000,"固定費用":25000,"營運現金流(毛利口徑)":-60085,"補貨付現":0,"當月現金流":-28921,"累計現金(含M0啟動投入)":-569229},{"方向":"台式乾拌麵（素食醬）","情境":"悲觀","月份":"M5","台灣新客":87,"新加坡新客":33,"訂單數":161,"營收":115642,"銷貨成本":36138,"變動費用(物流+平台)":28051,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":-63547,"補貨付現":0,"當月現金流":-27409,"累計現金(含M0啟動投入)":-596638},{"方向":"台式乾拌麵（素食醬）","情境":"悲觀","月份":"M6","台灣新客":87,"新加坡新客":33,"訂單數":171,"營收":123150,"銷貨成本":38484,"變動費用(物流+平台)":29994,"廣告":90000,"固定費用":25000,"營運現金流(毛利口徑)":-60329,"補貨付現":187500,"當月現金流":-209345,"累計現金(含M0啟動投入)":-805983},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"樂觀","月份":"M1","台灣新客":137,"新加坡新客":0,"訂單數":137,"營收":120879,"銷貨成本":27473,"變動費用(物流+平台)":21703,"廣告":50000,"固定費用":19000,"營運現金流(毛利口徑)":2703,"補貨付現":0,"當月現金流":30176,"累計現金(含M0啟動投入)":-699824},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"樂觀","月份":"M2","台灣新客":165,"新加坡新客":0,"訂單數":240,"營收":211538,"銷貨成本":48077,"變動費用(物流+平台)":37981,"廣告":60000,"固定費用":19000,"營運現金流(毛利口徑)":46481,"補貨付現":0,"當月現金流":94558,"累計現金(含M0啟動投入)":-605266},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"樂觀","月份":"M3","台灣新客":192,"新加坡新客":0,"訂單數":342,"營收":300989,"銷貨成本":68407,"變動費用(物流+平台)":54041,"廣告":70000,"固定費用":19000,"營運現金流(毛利口徑)":89541,"補貨付現":0,"當月現金流":157948,"累計現金(含M0啟動投入)":-447319},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"樂觀","月份":"M4","台灣新客":214,"新加坡新客":39,"訂單數":480,"營收":480220,"銷貨成本":117654,"變動費用(物流+平台)":84763,"廣告":90000,"固定費用":27000,"營運現金流(毛利口徑)":160803,"補貨付現":250000,"當月現金流":6847,"累計現金(含M0啟動投入)":-440472},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"樂觀","月份":"M5","台灣新客":214,"新加坡新客":59,"訂單數":599,"營收":598932,"銷貨成本":146738,"變動費用(物流+平台)":108226,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":216967,"補貨付現":400000,"當月現金流":-63246,"累計現金(含M0啟動投入)":-503718},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"樂觀","月份":"M6","台灣新客":214,"新加坡新客":59,"訂單數":694,"營收":694457,"銷貨成本":170142,"變動費用(物流+平台)":126669,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":270646,"補貨付現":0,"當月現金流":409537,"累計現金(含M0啟動投入)":-94181},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"基準","月份":"M1","台灣新客":88,"新加坡新客":0,"訂單數":88,"營收":77846,"銷貨成本":17692,"變動費用(物流+平台)":13977,"廣告":50000,"固定費用":19000,"營運現金流(毛利口徑)":-22823,"補貨付現":0,"當月現金流":-5131,"累計現金(含M0啟動投入)":-735131},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"基準","月份":"M2","台灣新客":106,"新加坡新客":0,"訂單數":146,"營收":128446,"銷貨成本":29192,"變動費用(物流+平台)":23062,"廣告":60000,"固定費用":19000,"營運現金流(毛利口徑)":-2808,"補貨付現":0,"當月現金流":26384,"累計現金(含M0啟動投入)":-708747},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"基準","月份":"M3","台灣新客":124,"新加坡新客":0,"訂單數":201,"營收":176711,"銷貨成本":40162,"變動費用(物流+平台)":31728,"廣告":70000,"固定費用":19000,"營運現金流(毛利口徑)":15822,"補貨付現":0,"當月現金流":55983,"累計現金(含M0啟動投入)":-652763},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"基準","月份":"M4","台灣新客":138,"新加坡新客":27,"訂單數":280,"營收":279603,"銷貨成本":68503,"變動費用(物流+平台)":49721,"廣告":90000,"固定費用":27000,"營運現金流(毛利口徑)":44380,"補貨付現":250000,"當月現金流":-149699,"累計現金(含M0啟動投入)":-802463},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"基準","月份":"M5","台灣新客":138,"新加坡新客":41,"訂單數":343,"營收":342740,"銷貨成本":83971,"變動費用(物流+平台)":62532,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":69236,"補貨付現":0,"當月現金流":137784,"累計現金(含M0啟動投入)":-664678},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"基準","月份":"M6","台灣新客":138,"新加坡新客":41,"訂單數":389,"營收":388999,"銷貨成本":95305,"變動費用(物流+平台)":71611,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":95083,"補貨付現":400000,"當月現金流":-227117,"累計現金(含M0啟動投入)":-891795},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"悲觀","月份":"M1","台灣新客":56,"新加坡新客":0,"訂單數":56,"營收":49019,"銷貨成本":11141,"變動費用(物流+平台)":8801,"廣告":50000,"固定費用":19000,"營運現金流(毛利口徑)":-39923,"補貨付現":0,"當月現金流":-28782,"累計現金(含M0啟動投入)":-758782},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"悲觀","月份":"M2","台灣新客":67,"新加坡新客":0,"訂單數":84,"營收":73528,"銷貨成本":16711,"變動費用(物流+平台)":13202,"廣告":60000,"固定費用":19000,"營運現金流(毛利口徑)":-35385,"補貨付現":0,"當月現金流":-18674,"累計現金(含M0啟動投入)":-777456},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"悲觀","月份":"M3","台灣新客":78,"新加坡新客":0,"訂單數":109,"營收":96076,"銷貨成本":21836,"變動費用(物流+平台)":17250,"廣告":70000,"固定費用":19000,"營運現金流(毛利口徑)":-32009,"補貨付現":0,"當月現金流":-10174,"累計現金(含M0啟動投入)":-787630},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"悲觀","月份":"M4","台灣新客":87,"新加坡新客":19,"訂單數":151,"營收":150631,"銷貨成本":36905,"變動費用(物流+平台)":27116,"廣告":90000,"固定費用":27000,"營運現金流(毛利口徑)":-30390,"補貨付現":250000,"當月現金流":-250264,"累計現金(含M0啟動投入)":-1037894},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"悲觀","月份":"M5","台灣新客":87,"新加坡新客":28,"訂單數":179,"營收":178904,"銷貨成本":43831,"變動費用(物流+平台)":33130,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":-25058,"補貨付現":0,"當月現金流":10723,"累計現金(含M0啟動投入)":-1027171},{"方向":"寵物保健品＋人寵共食組（M4起）","情境":"悲觀","月份":"M6","台灣新客":87,"新加坡新客":28,"訂單數":196,"營收":195817,"銷貨成本":47975,"變動費用(物流+平台)":36533,"廣告":100000,"固定費用":27000,"營運現金流(毛利口徑)":-15692,"補貨付現":0,"當月現金流":23472,"累計現金(含M0啟動投入)":-1003699}]</script>
+  <script>
+  (function(){
+    const table = document.getElementById("rank-table");
+    const heads = table.querySelectorAll("th");
+    let state = { key: 0, dir: 1, type: "num" };
+    heads.forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = Number(th.dataset.key);
+        const type = th.dataset.type || "text";
+        if (state.key === key) state.dir *= -1;
+        else { state.key = key; state.dir = type === "num" ? -1 : 1; state.type = type; }
+        heads.forEach((h) => h.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", state.dir === 1 ? "ascending" : "descending");
+        const rows = Array.from(table.tBodies[0].rows);
+        rows.sort((a, b) => {
+          const av = a.cells[key].getAttribute("data-sort") || a.cells[key].textContent.trim();
+          const bv = b.cells[key].getAttribute("data-sort") || b.cells[key].textContent.trim();
+          if (type === "num") {
+            const an = parseFloat(av); const bn = parseFloat(bv);
+            if (isNaN(an) && isNaN(bn)) return 0;
+            if (isNaN(an)) return 1;
+            if (isNaN(bn)) return -1;
+            return (an - bn) * state.dir;
+          }
+          return av.localeCompare(bv, "zh-Hant") * state.dir;
+        });
+        rows.forEach((r) => table.tBodies[0].appendChild(r));
+      });
+    });
+
+    const raw = JSON.parse(document.getElementById("cf-data").textContent);
+    const dirs = [...new Set(raw.map((r) => r["方向"]))];
+    const sel = document.getElementById("cf-dir");
+    dirs.forEach((d) => {
+      const o = document.createElement("option");
+      o.value = d; o.textContent = d; sel.appendChild(o);
+    });
+    const colors = { "樂觀": "#1d5a4c", "基準": "#8f3f27", "悲觀": "#6b6370" };
+    const months = ["M1","M2","M3","M4","M5","M6"];
+
+    function seriesFor(dir, field) {
+      const out = {};
+      ["樂觀","基準","悲觀"].forEach((sc) => {
+        out[sc] = months.map((m) => {
+          const row = raw.find((r) => r["方向"]===dir && r["情境"]===sc && r["月份"]===m);
+          return row ? Number(row[field]) / 10000 : null;
+        });
+      });
+      return out;
+    }
+
+    function draw(el, series, title) {
+      const W = 640, H = 260, p = {l:46, r:16, t:16, b:32};
+      const vals = Object.values(series).flat().filter((v) => v != null);
+      let min = Math.min(0, ...vals), max = Math.max(0, ...vals);
+      if (min === max) { min -= 1; max += 1; }
+      const pad = (max - min) * 0.08;
+      min -= pad; max += pad;
+      const x = (i) => p.l + (i) * (W - p.l - p.r) / (months.length - 1);
+      const y = (v) => p.t + (max - v) * (H - p.t - p.b) / (max - min);
+      const ticks = 5;
+      let grid = "";
+      for (let i = 0; i <= ticks; i++) {
+        const v = min + (max - min) * i / ticks;
+        const yy = y(v);
+        grid += `<line x1="${p.l}" x2="${W-p.r}" y1="${yy}" y2="${yy}" stroke="#e6dccb"/>`;
+        grid += `<text x="${p.l-6}" y="${yy+3}" text-anchor="end" font-size="10" fill="#5e574d">${v.toFixed(0)}</text>`;
+      }
+      let labels = months.map((m,i) => `<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#5e574d">${m}</text>`).join("");
+      const zero = (0 >= min && 0 <= max) ? `<line x1="${p.l}" x2="${W-p.r}" y1="${y(0)}" y2="${y(0)}" stroke="#1b1814" stroke-dasharray="3 3" stroke-width="1"/>` : "";
+      let paths = "";
+      for (const [name, arr] of Object.entries(series)) {
+        const d = arr.map((v,i) => `${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+        paths += `<path d="${d}" fill="none" stroke="${colors[name]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+        arr.forEach((v,i) => {
+          paths += `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${colors[name]}"/>`;
+        });
+      }
+      el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><rect width="${W}" height="${H}" fill="#fffdf8"/>${grid}${zero}${paths}${labels}</svg>`;
+    }
+
+    function render() {
+      const dir = sel.value;
+      draw(document.getElementById("chart-cum"), seriesFor(dir, "累計現金(含M0啟動投入)"), "累計現金");
+      draw(document.getElementById("chart-ops"), seriesFor(dir, "營運現金流(毛利口徑)"), "營運現金流");
+    }
+    sel.addEventListener("change", render);
+    render();
+  })();
+  </script>
+</body>
+</html>
