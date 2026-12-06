@@ -268,7 +268,7 @@
       <a href="#cashflow">現金流</a>
       <a href="#sea">星馬進入</a>
       <a href="#shared">共食策略</a>
-      <a href="#shopee">Shopee 售價帶</a>
+      <a href="#sg-prices">新加坡售價帶</a>
       <a href="#risks">風險與缺口</a>
       <a href="#sources">來源</a>
     </nav>
@@ -637,14 +637,174 @@
       </ul>
     </section>
 
-    <section id="shopee">
-      <h2>Shopee 新加坡售價帶</h2>
-      <div class="placeholder">
-        <div class="status">查詢中</div>
-        <p>正在查 Shopee 新加坡「寵物保健品」與「茶包」的售價分布、代表商品連結，以及台灣出貨商品落在哪個價位，並對照本頁假設售價。</p>
-        <p class="note" style="margin-bottom:0">這項查詢是你點名要繼續做的下一步。資料回來後會補上本區，不會改動你沒要求更新的其他結論。</p>
+        <section id="sg-prices">
+      <h2>新加坡售價帶（Amazon.sg／FairPrice 替代資料）</h2>
+      <div class="banner">
+        <strong>這不是 Shopee 的價格，也不是 Lazada 的價格。</strong>
+        原本要查 Shopee 新加坡。2026-12-06 16:22（台北時間）測試，未登入會被轉到 Login Required 頁。第三方工具商 Apify 說明指出，自 2026 年 9 月起未登入訪客看不到價格、評分與銷量（<a href="https://apify.com/webdata_labs/shopee-scraper/api/javascript" rel="noopener noreferrer" target="_blank">來源</a>；這是工具商的說法，不是 Shopee 官方公告）。你選擇不登入、不註冊。Lazada 新加坡同樣被機器人驗證擋住，本輪無法取得。因此主資料是 Amazon.sg，並以 NTUC FairPrice 等公開零售價作補充。結論不能直接當成 Shopee 在地賣家的售價帶。未登入、未註冊、未下單，也未聯繫任何賣家。
       </div>
+      <p>匯率採用 <strong>1 新加坡幣 = 25.47 元新台幣</strong>。依據是臺灣銀行 2026-12-06 09:25（台北時間）牌告即期買入 25.36、即期賣出 25.58，中間價 (25.36＋25.58)／2 = 25.47。來源為優率網轉載的臺銀牌告（<a href="https://www.twrates.com/bankrate/bot.html?date=2026-12-06" rel="noopener noreferrer" target="_blank">連結</a>）；臺銀官網當日頁面本輪遇到驗證挑戰，未能直接抓下完整表，故與臺銀歷史牌告 2026-12-04（即期買入 25.38、賣出 25.56）交叉核對，幅度接近。台幣金額一律四捨五入到整數。第二輪報告曾用「約 24 元」作示意，與本次牌告相差約 6%，對照時已改用 25.47。</p>
+      <p class="note">Amazon.sg 樣本於 2026-12-06 16:25–16:45（台北時間）蒐集：每個搜尋關鍵字只看第 1 頁、預設 Featured 排序。共 55 筆（寵物 29、茶 26；有標價者寵物 27、茶 24）。已打開商品頁核對出貨地的約 24 筆，多為 Amazon US 跨境，少數 Amazon Germany。低／中／高的分界是依本樣本觀察到的聚集，不是業界標準，樣本小，分界會隨新資料移動。FairPrice 等超市價與 Amazon 分開呈現，避免把貨架價和跨境電商價合成一條曲線。</p>
+
+      <h3>寵物機能保健品（非肉為主）</h3>
+      <p>納入主樣本 20 筆（整包有價格，且名稱或規格未標肉類配方）。觀察到的整包售價：最低 S$17.60（約 NT$448），最高 S$108.16（約 NT$2,755），中位數約 S$46（約 NT$1,172）。價格多集中在 S$36–60。</p>
+      <div class="scroll"><table><thead><tr><th>價帶</th><th>整包售價</th><th>約合台幣</th><th class="num">本樣本筆數</th><th>說明</th></tr></thead><tbody>
+<tr><td>低</td><td>S$15–35</td><td>NT$382–891</td><td class="num">2</td><td>偏少；以美國量大的錠劑為主</td></tr>
+<tr><td>中</td><td>S$35–60</td><td>NT$891–1,528</td><td class="num">14</td><td>本樣本主體，也最接近第二輪建議售價</td></tr>
+<tr><td>高</td><td>S$60 以上</td><td>NT$1,528 以上</td><td class="num">4</td><td>大包裝粉劑、滴劑或高單位價 specialty</td></tr>
+</tbody></table></div>
+      <p>第二輪建議新加坡售價 <strong>S$32–39／盒（30 入）</strong>，剛好落在低、中交界偏中，與當地寵物店常見的 30 入益生菌袋接近。</p>
+      <h4>低價帶（S$15–35）</h4>
+      <p class="note">此帶在非肉主樣本只有 2 筆，另列 1 筆雞肉口味（已自主樣本排除）供對照。不足 5 筆是因為本搜尋第 1 頁的非肉商品大多賣得更貴，不是用估計補齊。</p>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>售價</th><th class="num">約合台幣</th><th>規格與單位價</th><th>評論數</th><th>出貨地／來源</th><th>連結</th></tr></thead><tbody>
+<tr><td>ProSense Vitamin Solutions Chewable Tablets for Dogs (P-87039)</td><td>ProSense</td><td>S$17.60</td><td class="num">NT$448</td><td>90 錠，約 S$0.20／錠</td><td>9,500（評分 4.6）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B01MV4N0DD" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dogzymes Probiotic Paste 0.53 oz</td><td>Dogzymes</td><td>S$28.84</td><td class="num">NT$735</td><td>0.53 oz（約 15 g）；頁面標 S$0.48／g</td><td>663（評分 4.6）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0BHFGBTDG" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Probiotics Chews for Dogs &amp; Cats 6 Billion CFU（雞肉口味，對照、不納入主樣本）</td><td>MEGNETA</td><td>S$18.52</td><td class="num">NT$472</td><td>90 軟嚼，約 S$0.21／顆</td><td>無</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B0G6ZRF8VK" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <h4>中價帶（S$35–60）</h4>
+      <p class="note">本帶樣本充足，下列 10 筆為代表商品。售價為原始紀錄所載標價；促銷價已註明。</p>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>售價</th><th class="num">約合台幣</th><th>規格與單位價</th><th>評論數</th><th>出貨地／來源</th><th>連結</th></tr></thead><tbody>
+<tr><td>Eminent Supplements Chondro Forte+</td><td>Eminent Supplements</td><td>S$36.58（原價 S$42.02，促銷）</td><td class="num">NT$932</td><td>規格只顯示「S$36.58/count」，入數不足，單位價不計</td><td>4（評分 5.0）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0BRJRQH77" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Pet Naturals Hairball, Daily Digestive, Skin &amp; Coat for Cats</td><td>Pet Naturals</td><td>S$37.05</td><td class="num">NT$944</td><td>160 顆小軟嚼；頁面標 S$4.38／oz</td><td>1,000（評分 4.1）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B01HGQP8U2" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dogzymes Probiotic Paste for Dogs 30 cc</td><td>Dogzymes</td><td>S$38.17</td><td class="num">NT$972</td><td>30 cc；頁面標 S$1.27／g</td><td>663（評分 4.6）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B00G4V0HN4" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>VICSOM Probiotic Chews for Dogs</td><td>VICSOM</td><td>S$39.84（原價 S$41.72，促銷）</td><td class="num">NT$1,015</td><td>200 軟嚼，約 S$0.20／顆</td><td>446（評分 4.4）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B0F7RMQGQP" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>kaer basic Prebiotic Plus for Dogs 60 drops</td><td>kaer basic</td><td>S$41.39</td><td class="num">NT$1,054</td><td>60 滴，約 S$0.69／滴</td><td>13（評分 4.0）</td><td>Amazon Germany（已核對）</td><td><a href="https://www.amazon.sg/dp/B0GQV9TV7C" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Nutramax Proviable Probiotics Diarrhea Support Kit（小型犬與貓）</td><td>Nutramax Laboratories</td><td>S$44.40</td><td class="num">NT$1,131</td><td>15 ml 膏＋10 粒膠囊；套組，不拆單位價</td><td>2,300（評分 4.6）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B001O477W0" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Life Line Organic Ocean Kelp Supplement（皮毛，犬貓）</td><td>Life Line Pet Nutrition</td><td>S$45.15</td><td class="num">NT$1,150</td><td>16 oz（約 454 g），約 S$0.10／g</td><td>1,300（評分 4.6）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B00IPIRBZ6" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Prince and Princess Skin and Hair Cat</td><td>Prince and Princess</td><td>S$46.80</td><td class="num">NT$1,192</td><td>90 g，頁面標約 S$52／100 g</td><td>無</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B00SYHL9OC" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dr. Judy&#x27;s PEA (Palmitoylethanolamide) for Small Dogs</td><td>Dr. Judy&#x27;s</td><td>S$48.23</td><td class="num">NT$1,228</td><td>9 g；頁面標 S$48.23／g，是極小包裝 specialty，不適合作日常保健對標</td><td>15（評分 4.4）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0GK38C4DN" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>CurcuVET SA150 Powder</td><td>PetDomain</td><td>S$59.20</td><td class="num">NT$1,508</td><td>90 份；頁面標 S$1.32／g</td><td>無</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0HCPMXL2Z" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <p>同帶還有：Zoomies Extra Strength Joint Health Chews 60 顆 S$52.82（約 S$0.88／顆，評論 5、評分 3.3，未核對，<a href="https://www.amazon.sg/dp/B0HFRFKV5Z" rel="noopener noreferrer" target="_blank">連結</a>）；Wellness Minis 禮盒 100 顆 S$52.16（未核對，<a href="https://www.amazon.sg/dp/B0HLD81VXQ" rel="noopener noreferrer" target="_blank">連結</a>）；Dogzymes Canine Probiotic Paste 60 g S$53.67（約 S$0.89／g，Amazon US，<a href="https://www.amazon.sg/dp/B08Y5XNBVB" rel="noopener noreferrer" target="_blank">連結</a>）；Pawfy Gland Relief Chews S$57.84（頁面標 S$1.93／count，規格入數不足，Amazon US，<a href="https://www.amazon.sg/dp/B0CN9S7M1Q" rel="noopener noreferrer" target="_blank">連結</a>）。</p>
+      <h4>高價帶（S$60 以上）</h4>
+      <p class="note">此帶非肉主樣本 4 筆，不足 5 筆，不另外用估計補齊。</p>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>售價</th><th class="num">約合台幣</th><th>規格與單位價</th><th>評論數</th><th>出貨地／來源</th><th>連結</th></tr></thead><tbody>
+<tr><td>kaer basic Prebiotic Plus for Dogs 150 drops</td><td>kaer basic</td><td>S$67.61</td><td class="num">NT$1,722</td><td>150 滴，約 S$0.45／滴</td><td>4（評分 3.8）</td><td>Amazon Germany（已核對）</td><td><a href="https://www.amazon.sg/dp/B0H7WVHZ8K" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>CurcuVET SA150 Soft Chewables（中大型犬）</td><td>PetDomain</td><td>S$74.51</td><td class="num">NT$1,898</td><td>90 軟嚼；頁面標 S$0.33／g</td><td>無</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0HCPKCN7C" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dorwest Tree Barks Powder for Dogs &amp; Cats</td><td>Dorwest</td><td>S$75.73</td><td class="num">NT$1,929</td><td>200 g，約 S$0.38／g</td><td>300（評分 4.7）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0042FXR7W" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Nzymes Bac-Pak Plus Digestive Enzymes &amp; Probiotics</td><td>Nzymes</td><td>S$108.16</td><td class="num">NT$2,755</td><td>400 g，約 S$0.27／g（搜尋卡曾顯示較低價，本列以商品頁為準）</td><td>無數字、評分 4.7</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B08YMHXNSN" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <h4>新加坡在地通路補充：Pet Lovers Centre</h4>
+      <p>這不是 Amazon，也不是 Shopee。Pet Lovers Centre 官網本輪直接開啟與抓取均回 403，下表來自 2026-12-06 搜尋引擎對該站商品頁的摘要，標記為 <span class="tag tag-gap">未二次核對</span>。部分頁面同時列出 You Pay 與 Best Price（會員或促銷價），摘要未必分得清楚。這些數字比較接近新加坡飼主在當地店面或官網會看到的價，尤其 FortiFlora 30 入袋裝與第二輪「30 包／盒」規格最接近。</p>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>摘要售價</th><th class="num">約合台幣</th><th>規格</th><th>備註</th><th>連結</th></tr></thead><tbody>
+<tr><td>Glucosamine Tablets 90s</td><td>Aristopet</td><td>You Pay S$20.63（VIP S$19.60）</td><td class="num">NT$525</td><td>90 錠，牛肉口味</td><td>有肉口味，僅供對照</td><td><a href="https://www.petloverscentre.com/products/glucosamine-tablets-90s" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dolvit Probiotic/Prebiotic（犬貓）</td><td>Dolfos</td><td>You Pay S$27.26（Best Price S$23.17）</td><td class="num">NT$694</td><td>60 錠</td><td>非肉主原料看起來是酵母與益生菌；未二次核對配方</td><td><a href="https://www.petloverscentre.com/products/dolvit-probiotic-prebiotic-dog-and-cat-60pieces" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Gut Balance Probiotic 80 g</td><td>Natural Animal Solutions</td><td>You Pay S$31.05（Best Price S$26.39）</td><td class="num">NT$791</td><td>80 g 粉</td><td>摘要稱 2–3 個月用量</td><td><a href="https://www.petloverscentre.com/products/gut-balance-probiotic-gut-health-dog-cat-80g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Senior Joint Care Extra With Krill 45s</td><td>VetIQ</td><td>You Pay S$35.37</td><td class="num">NT$901</td><td>45 錠</td><td>含磷蝦粉，動物源性</td><td><a href="https://www.petloverscentre.com/products/senior-joint-care-extra-with-krill-45s" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Joint Care Chews 250 g</td><td>Altimate Pet</td><td>You Pay S$37.43</td><td class="num">NT$953</td><td>250 g</td><td>含綠唇貝，動物源性</td><td><a href="https://www.petloverscentre.com/products/joint-care-chews-vitamin-supplement-for-dogs-250g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Probiotic Powder for Cats 150 g</td><td>Altimate Pet</td><td>You Pay S$37.43</td><td class="num">NT$953</td><td>150 g</td><td>成分含魚粉</td><td><a href="https://www.petloverscentre.com/products/probiotic-powder-supplement-for-cat-150g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Proplan Fortiflora Probiotic Canine 30 Sachets</td><td>Purina</td><td>You Pay S$39.10</td><td class="num">NT$996</td><td>30 袋（30 g）</td><td>最接近我們 30 入規格；成分含 animal digest</td><td><a href="https://www.petloverscentre.com/products/proplan-fortiflora-probiotic-canine-1-06oz-x-30-sachets" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Proplan Fortiflora Probiotic Feline 30 Sachets</td><td>Purina</td><td>You Pay S$39.10</td><td class="num">NT$996</td><td>30 袋（30 g）</td><td>同上，貓用；含肝臟風味</td><td><a href="https://www.petloverscentre.com/products/proplan-fortiflora-probiotic-feline-1-06oz-x-30-sachets" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Cranberry Powder Supplement for Cats 200 g</td><td>Altimate Pet（摘要品名）</td><td>S$39.92</td><td class="num">NT$1,017</td><td>200 g</td><td>僅有搜尋摘要價</td><td><a href="https://www.petloverscentre.com/products/cranberry-powder-supplement-for-cats-200g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Urinary And Kidney (Cat) 60×1 g</td><td>Mihijo</td><td>摘要寫 Best Price S$41.84；未取得 You Pay</td><td class="num">約 NT$1,066</td><td>60 袋</td><td>規格接近；價格未經二次核對</td><td><a href="https://www.petloverscentre.com/products/urinary-and-kidney-cat-60g-60x1g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Joint Protect (Dog) 60 pieces</td><td>Mihijo</td><td>You Pay S$42.11</td><td class="num">NT$1,073</td><td>60 顆</td><td>紐西蘭魚肉為主，動物源性</td><td><a href="https://www.petloverscentre.com/products/joint-protect-chews-dog-60pieces" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Bladder Support Supplement 2.16 oz</td><td>Fera Pets</td><td>摘要寫 Best Price S$42.42</td><td class="num">約 NT$1,080</td><td>約 61 g</td><td>未經二次核對</td><td><a href="https://www.petloverscentre.com/products/bladder-support-supplement-2-16oz" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Cranberry Relief 50 g</td><td>NaturVet</td><td>摘要 S$51</td><td class="num">約 NT$1,299</td><td>50 g</td><td>未經二次核對</td><td><a href="https://www.petloverscentre.com/products/cranberry-relief-50g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Arthrix Plus 90 Tablets</td><td>Kala Health</td><td>You Pay S$103.75（摘要稱店內限定）</td><td class="num">NT$2,643</td><td>90 錠</td><td>摘要寫素食葡萄糖胺、無貝類</td><td><a href="https://www.petloverscentre.com/products/arthrix-plus-90-tablets" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Urinary Care Paste 100 g</td><td>VetIQ</td><td>摘要 S$18.42</td><td class="num">約 NT$469</td><td>100 g 膏</td><td>劑型不同，僅供對照</td><td><a href="https://www.petloverscentre.com/products/urinary-care/urinary-care-paste-100g" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <p>在地店價大致也落在 S$27–42 的中帶，30 入袋裝的 FortiFlora 為 S$39.10。這比 Amazon 上最便宜的 90 錠美國錠劑貴，但和我們的建議售價同一區。</p>
+
+      <h3>冷泡茶包與台灣茶</h3>
+      <p>包裝從 10 入到 120 入都有，整包售價會把「便宜大包」和「精品小盒」混在一起，因此主分類用「每入單價」，並換算成 15 入等值（對齊第二輪 15 入盒裝假設）。家庭號大茶包、散茶另列，不與一般茶包直接比。本樣本可計算每入、且非散茶、非明顯家庭號大茶包的每入單價大約從 S$0.24 到 S$1.89。</p>
+      <div class="scroll"><table><thead><tr><th>價帶</th><th>每入單價</th><th>15 入等值</th><th>約合台幣（15 入等值）</th><th>典型商品</th></tr></thead><tbody>
+<tr><td>低</td><td>低於 S$0.40</td><td>低於 S$6.00</td><td>低於 NT$153</td><td>超市袋茶、100 入量販、部分冰茶茶包</td></tr>
+<tr><td>中</td><td>S$0.40–1.00</td><td>S$6.00–15.00</td><td>NT$153–382</td><td>Twinings 冷泡 20 入、部分冰茶與花草茶</td></tr>
+<tr><td>高</td><td>S$1.00 以上</td><td>S$15.00 以上</td><td>NT$382 以上</td><td>teapigs 10 入、ITO EN 20 入、TWG 15 入（補充）</td></tr>
+</tbody></table></div>
+      <p>第二輪建議新加坡售價 <strong>S$18–24／15 入</strong>，等於每入 S$1.20–1.60，<strong>落在高價帶</strong>。</p>
+      <h4>高價帶代表商品（每入 S$1.00 以上）</h4>
+      <p class="note">Amazon.sg 這一帶可清楚計算每入、且不是家庭號大茶包的，本樣本只有 2 筆正價商品，加上 1 筆須謹慎解讀的 Twinings 標價。不足 5 筆，改以公開可查的 ITO EN 與（未二次核對的）TWG 補齊，並分開標示來源。不為了凑數去估計一個沒看到的售價。</p>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>售價</th><th class="num">約合台幣</th><th>規格與每入／15 入等值</th><th>評論數</th><th>出貨地／來源</th><th>連結</th></tr></thead><tbody>
+<tr><td>teapigs Blackcurrant &amp; Raspberry Cold Brew Tea Bags</td><td>teapigs</td><td>S$18.92</td><td class="num">NT$482</td><td>10 入，S$1.89／入；15 入等值 S$28.38（NT$723）</td><td>無</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B09JG89ZWL" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>ITO EN Oi Ocha Green Tea（日本綠茶包；「1 new offer」）</td><td>ITO EN</td><td>S$26.50</td><td class="num">NT$675</td><td>20 入，S$1.33／入；15 入等值 S$19.88（NT$506）</td><td>145（評分 4.5）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B07489Z2HC" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Twinings Mint Green Cold Brewed Iced Tea Bags 20 ct</td><td>Twinings</td><td>S$51.54</td><td class="num">NT$1,313</td><td>頁面寫 20 入，但原始紀錄註明「價格可能是多盒變體」；若真是 20 入則每入 S$2.58，與同品牌另一筆 20 入 S$12.75 明顯矛盾，不採為單位價</td><td>491</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B0028GWGWO" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Singapore Breakfast Tea Cotton Teabags（補充，非 Amazon）</td><td>TWG Tea</td><td>搜尋摘要 S$27.52</td><td class="num">約 NT$701</td><td>摘要為 15 入手工棉茶包、37.5 g，每入約 S$1.83</td><td>未取得</td><td>iShopChangi；本輪直接抓取無正文（前端渲染），<span class="tag tag-gap">未二次核對</span></td><td><a href="https://www.ishopchangi.com/en/product/twg-tea---singapore-breakfast-tea-cotton-teabags-mp00191167" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <h4>中價帶代表商品（每入 S$0.40–1.00）</h4>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>售價</th><th class="num">約合台幣</th><th>規格與每入／15 入等值</th><th>評論數</th><th>出貨地／來源</th><th>連結</th></tr></thead><tbody>
+<tr><td>Twinings Cold Brewed Iced Tea Green Tea Mint</td><td>Twinings</td><td>S$12.75</td><td class="num">NT$325</td><td>20 入、40 g，S$0.64／入（S$0.32／g）；15 入等值 S$9.56（NT$244）</td><td>無</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B00O5NRV6E" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>teapigs Peach &amp; Mango Cold Brew（6 盒）</td><td>teapigs</td><td>S$49.75</td><td class="num">NT$1,267</td><td>60 入，S$0.83／入；15 入等值 S$12.44（NT$317）</td><td>無</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B087576J12" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>TAZO Wild Sweet Orange Herbal Tea</td><td>TAZO</td><td>S$9.30（原價 S$10.08，促銷）</td><td class="num">NT$237</td><td>20 入，S$0.47／入；15 入等值 S$6.98（NT$178）。花草茶，不一定是冷泡</td><td>2,800（評分 4.6）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B000VK6GBQ" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Bigelow Green Tea with Elderberry plus Vitamin C</td><td>Bigelow</td><td>S$9.00</td><td class="num">NT$229</td><td>紀錄寫約 18–20 入、S$0.50／count；若以 18 入計，15 入等值 S$7.50（NT$191）</td><td>649（評分 4.8）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B099HHWNQJ" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Taylors of Harrogate Green Tea with Jasmine</td><td>Taylors of Harrogate</td><td>S$20.03</td><td class="num">NT$510</td><td>50 入，S$0.40／入；15 入等值 S$6.01（NT$153）。不是台灣茶，也未必是冷泡</td><td>3,900（評分 4.5）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B000MN69CS" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>TAZO Iced Tea Bags Passion（6 盒裝）</td><td>TAZO</td><td>S$47.57</td><td class="num">NT$1,212</td><td>120 入，S$0.40／入；15 入等值 S$5.95（NT$151）</td><td>4,200（評分 4.8）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B01F7M89ZS" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>NOW Foods Paud&#x27;arco Tea</td><td>NOW Foods</td><td>S$15.30</td><td class="num">NT$390</td><td>24 入，S$0.64／入；15 入等值 S$9.56（NT$244）。草本茶，不是台灣茶、也不是典型冷泡</td><td>1,100（評分 4.6）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B006OI35LS" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Luzianne Unsweetened Cold Brew Black Iced Tea Bags Family Size</td><td>Luzianne</td><td>S$9.27</td><td class="num">NT$236</td><td>22 入家庭號，S$0.42／入；袋型較大，15 入等值僅供參考 S$6.32（NT$161）</td><td>541（評分 4.6）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B00AE9MV7W" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <p>Celestial Seasonings Country Peach Passion 20 入 S$7.98（每入 S$0.40，剛好在低／中邊界，15 入等值 S$5.99；評論 689、評分 4.7，未核對，<a href="https://www.amazon.sg/dp/B07V3CHL4B" rel="noopener noreferrer" target="_blank">連結</a>）。</p>
+      <h4>低價帶代表商品（每入低於 S$0.40）</h4>
+      <p class="note">含 Amazon 量販茶包，以及已直接核對的 FairPrice 超市價。</p>
+      <div class="scroll"><table><thead><tr><th>品名</th><th>品牌</th><th>售價</th><th class="num">約合台幣</th><th>規格與每入／15 入等值</th><th>評論數</th><th>出貨地／來源</th><th>連結</th></tr></thead><tbody>
+<tr><td>Ten Ren Chinese Tea Bags - High Mountain Oolong Tea（熱泡袋茶，不是冷泡）</td><td>天仁茗茶</td><td>S$5.05</td><td class="num">NT$129</td><td>20×2 g，S$0.25／入（S$0.13／g）；15 入等值 S$3.79（NT$96）</td><td>12 則，評分 4.6</td><td>NTUC FairPrice，2026-12-06 本輪直接抓取，JSON-LD 標價 S$5.05</td><td><a href="https://www.fairprice.com.sg/product/ten-ren-chinese-tea-bags-high-mountain-oolong-tea-20-x-2g-12186332" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Lipton Yellow Label Tea Bags - International Blend 25s</td><td>Lipton</td><td>S$3.13</td><td class="num">NT$80</td><td>25 入，S$0.13／入；15 入等值 S$1.88（NT$48）</td><td>56 則，評分 4.4</td><td>FairPrice，2026-12-06 本輪直接抓取</td><td><a href="https://www.fairprice.com.sg/product/lipton-yellow-label-teabags-25s-290130" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Lipton Yellow Label 50s（品牌列表頁）</td><td>Lipton</td><td>S$5.24</td><td class="num">NT$133</td><td>50 入，S$0.10／入；15 入等值 S$1.57（NT$40）</td><td>未在商品頁核對</td><td>FairPrice 品牌頁 2026-12-06</td><td><a href="https://www.fairprice.com.sg/product/lipton-yellow-label-teabags-50s-290148" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Lipton Yellow Label 100s（品牌列表頁，現價／劃線價）</td><td>Lipton</td><td>現價 S$5.85，劃線 S$6.71</td><td class="num">NT$149／171</td><td>100 入，現價每入 S$0.06；15 入等值 S$0.88（NT$22）</td><td>未在商品頁核對</td><td>FairPrice 品牌頁 2026-12-06</td><td><a href="https://www.fairprice.com.sg/product/lipton-yellow-label-teabags-100s-72207" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dilmah Premium Pure Ceylon Tea Bags 100s</td><td>Dilmah</td><td>S$7.30</td><td class="num">NT$186</td><td>100 入（200 g），S$0.07／入；15 入等值 S$1.09（NT$28）</td><td>未顯示於抓取摘要</td><td>FairPrice，2026-12-06 本輪直接抓取</td><td><a href="https://www.fairprice.com.sg/product/dilmah-pure-ceylon-teabags-100s-218512" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dilmah Pure Ceylon Tea Bags - English Breakfast 25s（品牌列表頁）</td><td>Dilmah</td><td>S$5.60</td><td class="num">NT$143</td><td>25×2 g，S$0.22／入；15 入等值 S$3.36（NT$86）</td><td>未在商品頁核對</td><td>FairPrice 品牌頁 2026-12-06</td><td><a href="https://www.fairprice.com.sg/product/dilmah-tea-bag-english-breakfast-25s-x-2g-10381329" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Dilmah Exceptional Elegant Earl Grey 20s（品牌列表頁）</td><td>Dilmah</td><td>S$6.80</td><td class="num">NT$173</td><td>20×2 g，S$0.34／入；15 入等值 S$5.10（NT$130）</td><td>未在商品頁核對</td><td>FairPrice 品牌頁 2026-12-06</td><td><a href="https://www.fairprice.com.sg/product/dilmah-exceptional-tea-bags-elegant-earl-grey-20-x-2g-13005646" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Luzianne Iced Tea Bags 24 Count</td><td>Luzianne</td><td>S$6.59</td><td class="num">NT$168</td><td>24 入，S$0.27／入；15 入等值 S$4.12（NT$105）。美國冰茶，與台灣原葉冷泡不是同一類</td><td>530（評分 4.7）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B01I2Z5PD6" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Prince of Peace Organic Oolong Tea</td><td>Prince of Peace</td><td>S$24.12</td><td class="num">NT$614</td><td>100 入，S$0.24／入；15 入等值 S$3.62（NT$92）。美國品牌</td><td>無</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B0010BQB6A" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Davidson&#x27;s Organics Formosa Oolong</td><td>Davidson&#x27;s Organics</td><td>S$24.33</td><td class="num">NT$620</td><td>100 入未獨立包裝，S$0.24／入；15 入等值 S$3.65（NT$93）。美國品牌；Formosa 是產地稱呼，不是台灣品牌</td><td>31（評分 4.0）</td><td>Amazon US（已核對）</td><td><a href="https://www.amazon.sg/dp/B00CKJ43V6" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+<tr><td>Ahmad Tea Earl Grey Foil Tea Bags</td><td>Ahmad Tea</td><td>S$25.68</td><td class="num">NT$654</td><td>100 入，S$0.26／入；15 入等值 S$3.85（NT$98）</td><td>4,300（評分 4.4）</td><td>未核對</td><td><a href="https://www.amazon.sg/dp/B00OTKU4BC" rel="noopener noreferrer" target="_blank">連結</a></td></tr>
+</tbody></table></div>
+      <p class="note">FairPrice 品牌列表還有 Dilmah Premium 25 入 S$2.80、50 入 S$4.08，以及 Dilmah English Breakfast／Earl Grey 100 入現價 S$13.35、劃線 S$14.52（每入約 S$0.13–0.15），未逐一打開商品頁，僅作超市低價帶的輔助觀察。</p>
+      <h4>台灣品牌落在哪個價帶</h4>
+      <p>這是主要發現：在 Amazon.sg 本輪第 1 頁樣本裡，幾乎沒有台灣品牌的茶包，更沒有台灣品牌的冷泡茶包或寵物保健品。</p>
+      <ul class="plain">
+        <li>唯一明確台灣品牌是天仁茗茶高山烏龍 100g 罐裝散茶，S$57.17（約 NT$1,456，S$0.57／g），由 Amazon US 跨境出貨（<a href="https://www.amazon.sg/dp/B01LQN61QG" rel="noopener noreferrer" target="_blank">連結</a>）。這是散茶，不是茶包，無法直接放入「每入」價帶；若只比每克，它明顯貴過 FairPrice 天仁袋茶的 S$0.13／g。</li>
+        <li>Davidson's Organics「Formosa Oolong」是美國品牌，只用了台灣烏龍的舊稱，不算台灣品牌，每入 S$0.24，在低價帶。</li>
+        <li>超市通路則已有台灣品牌袋茶：FairPrice 天仁高山烏龍 20 入熱泡袋茶 S$5.05，每入 S$0.25，低價帶。這是本輪唯一已直接核對的「台灣品牌 × 新加坡在地貨架」茶包價格。</li>
+        <li>Amazon.sg 寵物樣本 29 筆裡，沒有任何台灣品牌或台灣出貨標示。Pet Lovers Centre 的搜尋摘要裡，本輪也沒有看到台灣寵物保健品牌的標價（不是說新加坡一定沒有，只是本輪沒查到）。</li>
+      </ul>
+      <p>對創業的含義：新加坡超市的「台灣茶」價格錨點很低（20 入約 S$5）；Amazon 跨境上幾乎看不到台灣茶包品牌。若做台灣特色冷泡茶包，面對的不是「已有很多台灣同行在同一價位競爭」，而是「消費者可能拿超市天仁袋茶來比價」。要把自己放在高價帶，必須把品類（冷泡、原葉、單品茶種、15 入禮盒）講清楚，不能只寫「台灣茶包」。</p>
+
+      <h3>對照第二輪建議售價</h3>
+      <p>第二輪假設：寵物為台灣 NT$650–790／盒（30 包）、新加坡 S$32–39／盒；茶為台灣 NT$380–480／盒（15 入）、新加坡 S$18–24／盒。當時匯率示意為約 24 元，本次改用 25.47。</p>
+      <h4>寵物：建議維持 S$32–39</h4>
+      <div class="scroll"><table><thead><tr><th>項目</th><th>金額</th></tr></thead><tbody>
+<tr><td>建議售價 S$32–39／30 入盒</td><td>約 NT$815–993（新匯率）</td></tr>
+<tr><td>台灣盒價 NT$650–790 換成新加坡幣</td><td>S$25.52–31.02</td></tr>
+<tr><td>每包單價（建議售價）</td><td>S$1.07–1.30</td></tr>
+<tr><td>最接近的在地規格對標</td><td>Purina FortiFlora 30 袋 S$39.10（每袋 S$1.30；PLC 摘要，未二次核對）</td></tr>
+<tr><td>Amazon 非肉主樣本位置</td><td>低、中交界偏中（S$35–60 是樣本主體）</td></tr>
+</tbody></table></div>
+      <p>S$32–39 不需要因為 Amazon 上 S$17.60 的 90 錠美國商品而下修。那個低價帶樣本很少，而且出貨地多未核對、劑型是錠劑不是 30 入粉包。更接近的對標是新加坡寵物店的 30 入袋裝益生菌與泌尿保健，約 S$31–42。建議維持 S$32–39，對標 FortiFlora 的中帶上緣，用「非肉、台灣製造、機能訴求」解釋為什麼不是 S$17 的美國錠劑。若未來在 Shopee 當地倉看到明顯更低的在地價，再改。目前沒有 Shopee 價格，不能假設那邊會更便宜或更貴。</p>
+      <p><span class="tag tag-est">估計</span> 對現金流：模型對新加坡用與台灣相同的客單 NT$880。若客人一次只買 1 盒、售價 S$32–39，約合 NT$815–993，和 880 大致同水準，不必立刻改模型。不建議為了「看起來比較便宜」把新加坡售價降到 S$25 以下去追台灣盒價或 Amazon 最低價。新匯率只改台幣對照，不改 SGD 定價。</p>
+      <h4>茶：維持高價帶，上市價可靠近下緣</h4>
+      <div class="scroll"><table><thead><tr><th>項目</th><th>金額</th></tr></thead><tbody>
+<tr><td>建議售價 S$18–24／15 入</td><td>每入 S$1.20–1.60；約 NT$458–611（新匯率）</td></tr>
+<tr><td>台灣盒價 NT$380–480 換成新加坡幣</td><td>S$14.92–18.85</td></tr>
+<tr><td>超市天仁 20 入熱泡袋茶</td><td>S$5.05，15 入等值僅 S$3.79</td></tr>
+<tr><td>Twinings 冷泡 20 入</td><td>S$12.75，15 入等值 S$9.56</td></tr>
+<tr><td>ITO EN 20 入</td><td>S$26.50，15 入等值 S$19.88</td></tr>
+<tr><td>teapigs 冷泡 10 入</td><td>S$18.92，15 入等值 S$28.38</td></tr>
+<tr><td>TWG 15 入棉茶包（未二次核對）</td><td>摘要 S$27.52，每入約 S$1.83</td></tr>
+</tbody></table></div>
+      <p>S$18–24／15 入在「每入」上看是高價帶，不要拿它去超市貨架和天仁、Lipton 正面比。若定位是台灣單品冷泡、辦公室無糖、禮盒包裝，這個價位可以對上 ITO EN，並低於 teapigs 10 入的每入單價，也低於 TWG 15 入的摘要價。若被理解成「普通茶包」，會顯得貴 4–6 倍，轉換會很痛。</p>
+      <ul class="plain">
+        <li>維持高價帶定位，但上市價可靠近區間下緣，例如 <strong>S$16.90–19.90／15 入</strong>（每入 S$1.13–1.33，15 入等值正好對上 ITO EN 的 S$19.88），仍明顯高於 Twinings 冷泡，又比 teapigs 單盒每入便宜。這是建議，不是已驗證的最適價格。</li>
+        <li>包裝與文案必須一眼看出「冷泡、台灣單品茶、15 入」，避免和 FairPrice 天仁 20 入熱泡袋茶被放在同一比較集。</li>
+        <li>不要為了進超市低價帶而做到 S$5–8；那會直接打穿第二輪的單位經濟。</li>
+      </ul>
+      <p><span class="tag tag-est">估計</span> 對現金流：模型客單 NT$800、約 1.8 盒，隱含平均每盒約 NT$444，等於 S$17.43，已在建議區間下緣。若依上面改為 S$16.90–19.90、客人買 1.8 盒，客單約 S$30.4–35.8（NT$775–912），和模型 800 接近，影響不大。真正的風險不是毛利算不過，而是高價帶轉換率較差、獲客成本升高。這部分沒有新加坡廣告數據，不能量化。</p>
+
+      <h3>樣本與資料限制</h3>
+      <ol class="plain">
+        <li>這不是 Shopee 價格，也不是 Lazada 價格。在地平台（尤其 Shopee FBS 當地倉）的售價可能更低或更高，本輪不知道。</li>
+        <li>Amazon.sg 本樣本以歐美品牌跨境商品為主，不能代表新加坡在地賣家或當地倉的價格。</li>
+        <li>只看每個搜尋第 1 頁、預設 Featured，樣本小（55 筆，有標價 51 筆）。排序演算法會影響看到哪些商品。</li>
+        <li>前半段資料是在送貨地設為台灣時抓的，後來才改成新加坡郵遞區號 238859。未開啟商品頁的出貨地與成交價，可能不是新加坡買家看到的數字。</li>
+        <li>部分標價是「1 new offer」、無 featured offer，或註明可能為多盒總價（例如 Twinings S$51.54），這些不應用來切帶。</li>
+        <li>沒有已售數量，只有評論數；評論數高不代表新加坡銷量大（跨境頁常顯示全球或美國評論）。</li>
+        <li>部分商品有促銷價，已盡量註明原價；促銷會變。</li>
+        <li>Pet Lovers Centre 官網本輪 403，表格來自搜尋摘要，未經二次核對。iShopChangi 的 TWG 頁面無正文，S$27.52 同樣未經二次核對。</li>
+        <li>FairPrice 部分品項（Lipton 50／100 入、Dilmah 多數 SKU）取自品牌列表頁，未逐一打開商品頁。天仁 20 入、Lipton 25 入、Dilmah 100 入則有商品頁核對。</li>
+        <li>寵物「非肉」僅依名稱與規格欄的公開標註判斷，未取得完整配方表；膠原、風味、骨湯已從嚴處理。</li>
+      </ol>
+      <p class="note">本節資料日期為 2026-12-06 台北。補充來源見下方來源清單增補。</p>
     </section>
+
 
     <section id="risks">
       <h2>風險與尚未驗證的事項</h2>
@@ -663,7 +823,7 @@
         <li>魚油等水產原料是否被 AVS 視為「肉類」，待確認。</li>
         <li>台灣與新加坡的實際獲客成本與回購率沒有公開數據；建議第 1–2 個月用 3–5 萬元廣告實測。</li>
         <li>泰、菲、越、印尼的關稅與寵物食品規定未深入查。</li>
-        <li>新加坡各品類 Shopee 售價帶尚未系統性調查（見上節，查詢中）。</li>
+        <li>新加坡的 Shopee 售價仍無法取得（要登入才看得到價格；Lazada 也被機器人驗證擋住）。替代資料見「新加坡售價帶」：以 Amazon.sg 為主、FairPrice 等公開零售價為輔，不能當成 Shopee 在地賣家的售價。</li>
         <li>單一產品同時標示為人類食品與寵物食品，在台灣與新加坡是否可行，需向主管機關確認；同時具備食品廠與寵物食品廠的台灣代工與 MOQ 尚未查到。</li>
         <li>部分數字（新加坡平台電商規模、TikTok Shop 公民限制、部分代工 MOQ）來自二手整理，已標註。</li>
       </ol>
@@ -671,7 +831,7 @@
 
     <section id="sources">
       <h2>來源清單</h2>
-      <p>第二輪共 77 項來源。連結指向原始頁面，不代表本頁認可其全部內容。部分頁面可能更新或需另行開啟。</p>
+      <p>第二輪共 77 項來源，其後另列 2026-12-06 售價帶補充來源。連結指向原始頁面，不代表本頁認可其全部內容。部分頁面可能更新或需另行開啟。</p>
       <ol class="src-list">
         <li><span class="src-n">01</span><span class="src-t">GoBusiness：Registration to Import Processed Food Products</span><span class="src-l"><a href="https://licensing.gobusiness.gov.sg/licence-directory/sfa/registration-to-import-processed-food-products-and-food-appliances" rel="noopener noreferrer" target="_blank">連結</a></span></li>
 <li><span class="src-n">02</span><span class="src-t">SFA：What You Need to Know for Import of Food</span><span class="src-l"><a href="https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food" rel="noopener noreferrer" target="_blank">連結</a></span></li>
@@ -750,6 +910,20 @@
 <li><span class="src-n">75</span><span class="src-t">FDA：Paws Off Xylitol</span><span class="src-l"><a href="https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs" rel="noopener noreferrer" target="_blank">連結</a></span></li>
 <li><span class="src-n">76</span><span class="src-t">Ollie Blog：Do Our Dogs Crave Variety</span><span class="src-l"><a href="https://blog.ollie.com/food-preferences-impact-dogs-diet/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
 <li><span class="src-n">77</span><span class="src-t">PMC：Determinants of pet food purchasing decisions</span><span class="src-l"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6515811/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+      </ol>
+      <h3>售價帶補充來源（2026-12-06）</h3>
+      <ol class="src-list" start="78">
+        <li><span class="src-n">78</span><span class="src-t">Amazon.sg 原始抓取，2026-12-06 16:25–16:45（台北時間）；商品頁形式 https://www.amazon.sg/dp/{ASIN}</span><span class="src-l"></span></li>
+<li><span class="src-n">79</span><span class="src-t">Apify：Shopee scraper 說明（稱 2026-09 起未登入看不到價格）</span><span class="src-l"><a href="https://apify.com/webdata_labs/shopee-scraper/api/javascript" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">80</span><span class="src-t">優率網轉載臺灣銀行牌告匯率，2026-12-06 09:25</span><span class="src-l"><a href="https://www.twrates.com/bankrate/bot.html?date=2026-12-06" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">81</span><span class="src-t">臺灣銀行歷史牌告匯率（新加坡幣）；最近列出的營業日為 2026-12-04</span><span class="src-l"><a href="https://rate.bot.com.tw/xrt/quote/l6m/SGD?Lang=zh-TW" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">82</span><span class="src-t">NTUC FairPrice：天仁高山烏龍袋茶 20×2 g，S$5.05，2026-12-06 抓取</span><span class="src-l"><a href="https://www.fairprice.com.sg/product/ten-ren-chinese-tea-bags-high-mountain-oolong-tea-20-x-2g-12186332" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">83</span><span class="src-t">NTUC FairPrice：Lipton Yellow Label 25 入，S$3.13，2026-12-06 抓取</span><span class="src-l"><a href="https://www.fairprice.com.sg/product/lipton-yellow-label-teabags-25s-290130" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">84</span><span class="src-t">NTUC FairPrice：Dilmah Premium Pure Ceylon 100 入，S$7.30，2026-12-06 抓取</span><span class="src-l"><a href="https://www.fairprice.com.sg/product/dilmah-pure-ceylon-teabags-100s-218512" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">85</span><span class="src-t">NTUC FairPrice：Lipton 品牌列表頁，2026-12-06</span><span class="src-l"><a href="https://www.fairprice.com.sg/brand/lipton" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">86</span><span class="src-t">NTUC FairPrice：Dilmah 品牌列表頁，2026-12-06</span><span class="src-l"><a href="https://www.fairprice.com.sg/brand/dilmah" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">87</span><span class="src-t">iShopChangi：TWG Singapore Breakfast Tea Cotton Teabags（搜尋摘要 S$27.52、15 入；頁面未二次核對）</span><span class="src-l"><a href="https://www.ishopchangi.com/en/product/twg-tea---singapore-breakfast-tea-cotton-teabags-mp00191167" rel="noopener noreferrer" target="_blank">連結</a></span></li>
+<li><span class="src-n">88</span><span class="src-t">Pet Lovers Centre 各商品頁（2026-12-06 搜尋摘要，官網 403 未二次核對），見本頁售價帶一節連結</span><span class="src-l"><a href="https://www.petloverscentre.com/" rel="noopener noreferrer" target="_blank">連結</a></span></li>
       </ol>
     </section>
   </main>

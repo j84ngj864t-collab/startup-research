@@ -1,0 +1,77 @@
+[
+  {
+    "n": 78,
+    "title": "Amazon.sg 原始抓取，2026-12-06 16:25–16:45（台北時間）；商品頁形式 https://www.amazon.sg/dp/{ASIN}",
+    "urls": []
+  },
+  {
+    "n": 79,
+    "title": "Apify：Shopee scraper 說明（稱 2026-09 起未登入看不到價格）",
+    "urls": [
+      "https://apify.com/webdata_labs/shopee-scraper/api/javascript"
+    ]
+  },
+  {
+    "n": 80,
+    "title": "優率網轉載臺灣銀行牌告匯率，2026-12-06 09:25",
+    "urls": [
+      "https://www.twrates.com/bankrate/bot.html?date=2026-12-06"
+    ]
+  },
+  {
+    "n": 81,
+    "title": "臺灣銀行歷史牌告匯率（新加坡幣）；最近列出的營業日為 2026-12-04",
+    "urls": [
+      "https://rate.bot.com.tw/xrt/quote/l6m/SGD?Lang=zh-TW"
+    ]
+  },
+  {
+    "n": 82,
+    "title": "NTUC FairPrice：天仁高山烏龍袋茶 20×2 g，S$5.05，2026-12-06 抓取",
+    "urls": [
+      "https://www.fairprice.com.sg/product/ten-ren-chinese-tea-bags-high-mountain-oolong-tea-20-x-2g-12186332"
+    ]
+  },
+  {
+    "n": 83,
+    "title": "NTUC FairPrice：Lipton Yellow Label 25 入，S$3.13，2026-12-06 抓取",
+    "urls": [
+      "https://www.fairprice.com.sg/product/lipton-yellow-label-teabags-25s-290130"
+    ]
+  },
+  {
+    "n": 84,
+    "title": "NTUC FairPrice：Dilmah Premium Pure Ceylon 100 入，S$7.30，2026-12-06 抓取",
+    "urls": [
+      "https://www.fairprice.com.sg/product/dilmah-pure-ceylon-teabags-100s-218512"
+    ]
+  },
+  {
+    "n": 85,
+    "title": "NTUC FairPrice：Lipton 品牌列表頁，2026-12-06",
+    "urls": [
+      "https://www.fairprice.com.sg/brand/lipton"
+    ]
+  },
+  {
+    "n": 86,
+    "title": "NTUC FairPrice：Dilmah 品牌列表頁，2026-12-06",
+    "urls": [
+      "https://www.fairprice.com.sg/brand/dilmah"
+    ]
+  },
+  {
+    "n": 87,
+    "title": "iShopChangi：TWG Singapore Breakfast Tea Cotton Teabags（搜尋摘要 S$27.52、15 入；頁面未二次核對）",
+    "urls": [
+      "https://www.ishopchangi.com/en/product/twg-tea---singapore-breakfast-tea-cotton-teabags-mp00191167"
+    ]
+  },
+  {
+    "n": 88,
+    "title": "Pet Lovers Centre 各商品頁（2026-12-06 搜尋摘要，官網 403 未二次核對），見本頁售價帶一節連結",
+    "urls": [
+      "https://www.petloverscentre.com/"
+    ]
+  }
+]

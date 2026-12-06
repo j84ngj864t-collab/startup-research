@@ -391,7 +391,7 @@ HTML = """<!DOCTYPE html>
       <a href="#cashflow">現金流</a>
       <a href="#sea">星馬進入</a>
       <a href="#shared">共食策略</a>
-      <a href="#shopee">Shopee 售價帶</a>
+      <a href="#sg-prices">新加坡售價帶</a>
       <a href="#risks">風險與缺口</a>
       <a href="#sources">來源</a>
     </nav>
@@ -728,14 +728,7 @@ HTML = """<!DOCTYPE html>
       </ul>
     </section>
 
-    <section id="shopee">
-      <h2>Shopee 新加坡售價帶</h2>
-      <div class="placeholder">
-        <div class="status">查詢中</div>
-        <p>正在查 Shopee 新加坡「寵物保健品」與「茶包」的售價分布、代表商品連結，以及台灣出貨商品落在哪個價位，並對照本頁假設售價。</p>
-        <p class="note" style="margin-bottom:0">這項查詢是你點名要繼續做的下一步。資料回來後會補上本區，不會改動你沒要求更新的其他結論。</p>
-      </div>
-    </section>
+    __SG_PRICES__
 
     <section id="risks">
       <h2>風險與尚未驗證的事項</h2>
@@ -754,7 +747,7 @@ HTML = """<!DOCTYPE html>
         <li>魚油等水產原料是否被 AVS 視為「肉類」，待確認。</li>
         <li>台灣與新加坡的實際獲客成本與回購率沒有公開數據；建議第 1–2 個月用 3–5 萬元廣告實測。</li>
         <li>泰、菲、越、印尼的關稅與寵物食品規定未深入查。</li>
-        <li>新加坡各品類 Shopee 售價帶尚未系統性調查（見上節，查詢中）。</li>
+        <li>新加坡的 Shopee 售價仍無法取得（要登入才看得到價格；Lazada 也被機器人驗證擋住）。替代資料見「新加坡售價帶」：以 Amazon.sg 為主、FairPrice 等公開零售價為輔，不能當成 Shopee 在地賣家的售價。</li>
         <li>單一產品同時標示為人類食品與寵物食品，在台灣與新加坡是否可行，需向主管機關確認；同時具備食品廠與寵物食品廠的台灣代工與 MOQ 尚未查到。</li>
         <li>部分數字（新加坡平台電商規模、TikTok Shop 公民限制、部分代工 MOQ）來自二手整理，已標註。</li>
       </ol>
@@ -762,9 +755,13 @@ HTML = """<!DOCTYPE html>
 
     <section id="sources">
       <h2>來源清單</h2>
-      <p>第二輪共 77 項來源。連結指向原始頁面，不代表本頁認可其全部內容。部分頁面可能更新或需另行開啟。</p>
+      <p>第二輪共 77 項來源，其後另列 2026-12-06 售價帶補充來源。連結指向原始頁面，不代表本頁認可其全部內容。部分頁面可能更新或需另行開啟。</p>
       <ol class="src-list">
         __SOURCES__
+      </ol>
+      <h3>售價帶補充來源（2026-12-06）</h3>
+      <ol class="src-list" start="78">
+        __PRICE_SOURCES__
       </ol>
     </section>
   </main>
@@ -872,10 +869,13 @@ def main():
     sources = load("sources.json")
     summ = load("summary.json")
     cf = load("cashflow.json")
+    price_section = (ROOT / "fragments" / "sg-prices.html").read_text()
     page = (
         HTML.replace("__RANK_ROWS__", build_rank_rows(rankings))
         .replace("__SUM_ROWS__", build_summary_table(summ))
         .replace("__SOURCES__", build_sources(sources))
+        .replace("__PRICE_SOURCES__", build_sources(load("price-sources.json")))
+        .replace("__SG_PRICES__", price_section)
         .replace("__CF_JSON__", json.dumps(cf, ensure_ascii=False, separators=(",", ":")))
     )
     (ROOT / "index.html").write_text(page)
